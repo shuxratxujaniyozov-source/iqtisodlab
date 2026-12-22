@@ -2535,7 +2535,7 @@ async function authInit() {
         USER = { uid: u.uid, role, ism: prof.ism || lp.ism || dn[0] || '', fam: prof.fam || lp.fam || dn.slice(1).join(' '), univ: prof.univ || lp.univ || '', fak: prof.fak || lp.fak || '', guruh: prof.guruh || (role === 'talaba' ? lp.guruh : '') || '', lavozim: prof.lavozim || lp.lavozim || '', premUntil: prof.premUntil || 0, staffOk: !!prof.staffOk, plan: prof.plan || '', trial: !!prof.trial, email: u.email || prof.email || '', prov: (u.providerData[0] || {}).providerId === 'google.com' ? 'google' : 'email', photo: u.photoURL || '' };
         FB_READY = true; fbPush(true); watchMe(u.uid); setTimeout(trialEndCheck, 3000);
         try { const af = sessionStorage.getItem('il:after'); if (af) { sessionStorage.removeItem('il:after'); if (eduOk(USER)) setTimeout(() => go(af), 400); } } catch (e) { }
-        if (!eduOk(USER)) setTimeout(() => { if (CURID !== 'kirish') { toast(USER.role === 'xodim' ? 'Profilingizga universitet va lavozimni kiriting' : 'Profilingizga universitet, fakultet va guruhni kiriting'); go('kirish'); } }, 600);
+        if (!eduOk(USER) && !isAdmin()) setTimeout(() => { if (CURID !== 'kirish') { toast(USER.role === 'xodim' ? 'Profilingizga universitet va lavozimni kiriting' : 'Profilingizga universitet, fakultet va guruhni kiriting'); go('kirish'); } }, 600);
       } else { FB_READY = false; if (ME_UNSUB) { ME_UNSUB(); ME_UNSUB = null; } USER = userFromLocal(); }
       drawUserBox(); if (CURID === 'kirish' || CURID === 'bosh') rerender();
     });
@@ -2873,7 +2873,7 @@ PAGES.xodim = {
   render(v) {
     if (!USER) { AUTH_ROLE = 'xodim'; AUTH_TAB = 'reg'; return authView(v); }
     if (USER.role !== 'xodim' && !isAdmin()) { v.innerHTML = `<div class="card empty">${I('users')}<h3>Bu boʻlim OTM xodimlari uchun</h3><p>Siz talaba sifatida roʻyxatdan oʻtgansiz. Agar xodim boʻlsangiz, profilingizda rolni “Xodim” deb oʻzgartiring.</p><a class="btn pri" href="#kirish" style="margin-top:12px">Profilni ochish</a></div>`; return; }
-    const on = AUTH_ON(), ok = !on || USER.staffOk, pr = isPrem();
+    const on = AUTH_ON(), ok = !on || USER.staffOk || isAdmin(), pr = isPrem();
     v.innerHTML = `<div class="pagehead"><div><h1>Xodimlar kabineti</h1><p>${esc([USER.lavozim, USER.fak, USER.univ].filter(Boolean).join(' · '))}</p></div></div>
 <div class="grid g3 keep">
   <div class="card stat"><div class="k">Xodim tasdigʻi</div><div class="v" style="font-size:22px">${ok ? '<span class="pos">Tasdiqlangan</span>' : '<span class="warn">Kutilmoqda</span>'}</div><p class="small mute" style="margin:6px 0 0">${ok ? 'Siz oʻz OTMingiz xodimi sifatida tasdiqlangansiz.' : 'Administrator lavozimingizni tekshirib tasdiqlaydi.'}</p></div>
