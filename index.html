@@ -314,6 +314,9 @@ input[type=range]:disabled{opacity:.5;cursor:not-allowed}
 .un{display:grid;line-height:1.25;min-width:0}.un b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.un span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .note svg{width:16px;height:16px;vertical-align:-3px}
 a.chip{text-decoration:none}
+.gbars{display:grid;gap:8px;margin-top:10px}.gb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 40px;gap:10px;align-items:center;font-size:14px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}.tgrid>div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2378,6 +2381,11 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-term
 /* Firebase ulanganda shu yerga loyiha sozlamalari qoʻyiladi (apiKey — ochiq identifikator, maxfiy emas). */
 const FIREBASE_CONFIG = null;
 const FB_V = '10.14.1';
+/* Admin panelga kira oladigan pochta manzillari (kichik harflarda) */
+const ADMIN_EMAILS = [];
+const UNIVS = ['Toshkent davlat iqtisodiyot universiteti', 'Oʻzbekiston Milliy universiteti', 'Jahon iqtisodiyoti va diplomatiya universiteti', 'Toshkent davlat texnika universiteti', 'Samarqand davlat universiteti', 'Buxoro davlat universiteti', 'Fargʻona davlat universiteti', 'Andijon davlat universiteti', 'Namangan davlat universiteti', 'Qarshi davlat universiteti', 'Urganch davlat universiteti', 'Nukus davlat universiteti'];
+const isAdmin = () => !!(USER && USER.uid && USER.email && ADMIN_EMAILS.includes(USER.email.toLowerCase()));
+const EDU = u => [u.univ, u.fak, u.guruh].filter(Boolean).join(' · ');
 const IN_CLAUDE = !!window.claude || /(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
 let FB = null, USER = null, FB_READY = false, fbTimer = 0, fbBusy = false;
 const AUTH_ON = () => !!FIREBASE_CONFIG && !IN_CLAUDE;
@@ -2409,29 +2417,31 @@ async function authInit() {
         let prof = {};
         try { const d = await FB.db.collection('users').doc(u.uid).get(); if (d.exists) { const x = d.data(); prof = x; if (x.s && x.t > ST.t) { ST = mergeSt(JSON.parse(x.s)); try { localStorage.setItem(SKEY, JSON.stringify(ST)); } catch (e) { } } } } catch (e) { }
         const dn = (u.displayName || '').split(' ');
-        USER = { uid: u.uid, ism: prof.ism || dn[0] || '', fam: prof.fam || dn.slice(1).join(' '), email: u.email || prof.email || '', prov: (u.providerData[0] || {}).providerId === 'google.com' ? 'google' : 'email', photo: u.photoURL || '' };
+        USER = { uid: u.uid, ism: prof.ism || dn[0] || '', fam: prof.fam || dn.slice(1).join(' '), univ: prof.univ || '', fak: prof.fak || '', guruh: prof.guruh || '', email: u.email || prof.email || '', prov: (u.providerData[0] || {}).providerId === 'google.com' ? 'google' : 'email', photo: u.photoURL || '' };
         FB_READY = true; fbPush(true);
+        if (!USER.univ || !USER.guruh) setTimeout(() => { if (CURID !== 'kirish') { toast('Profilingizga universitet, fakultet va guruhni kiriting'); go('kirish'); } }, 600);
       } else { FB_READY = false; USER = userFromLocal(); }
       drawUserBox(); if (CURID === 'kirish' || CURID === 'bosh') rerender();
     });
   } catch (e) { console.warn('Firebase yuklanmadi', e); FB = null; }
 }
 function askEmail() { return modal({ title: 'Pochtangizni tasdiqlang', body: '<p>Kirish havolasi boshqa qurilmada ochildi. Havola yuborilgan pochta manzilini kiriting.</p><input type="text" id="ae" inputmode="email" placeholder="ism@pochta.uz">', actions: [{ label: 'Bekor qilish', v: null }, { label: 'Kirish', kind: 'pri', v: d => { const e = $('#ae', d).value.trim(); return EMAIL_RE.test(e) ? e : false; } }] }); }
-async function saveProfile(p) { const u = FB.auth.currentUser; if (!u) return; try { await u.updateProfile({ displayName: (p.ism + ' ' + p.fam).trim() }); } catch (e) { } try { await FB.db.collection('users').doc(u.uid).set({ ism: p.ism, fam: p.fam, email: u.email || p.email }, { merge: true }); } catch (e) { } }
+async function saveProfile(p) { const u = FB.auth.currentUser; if (!u) return; try { await u.updateProfile({ displayName: (p.ism + ' ' + p.fam).trim() }); } catch (e) { } try { await FB.db.collection('users').doc(u.uid).set({ ism: p.ism, fam: p.fam, univ: p.univ || '', fak: p.fak || '', guruh: p.guruh || '', email: u.email || p.email }, { merge: true }); } catch (e) { } }
 function fbPush(now) {
   if (!FB || !FB_READY || !USER || !USER.uid) return;
   clearTimeout(fbTimer);
   fbTimer = setTimeout(async () => {
     if (fbBusy) return fbPush(); fbBusy = true;
-    try { await FB.db.collection('users').doc(USER.uid).set({ ism: USER.ism, fam: USER.fam, email: USER.email, s: JSON.stringify(ST), t: ST.t || Date.now() }, { merge: true }); } catch (e) { }
+    try { await FB.db.collection('users').doc(USER.uid).set(Object.assign({ ism: USER.ism, fam: USER.fam, univ: USER.univ || '', fak: USER.fak || '', guruh: USER.guruh || '', email: USER.email, s: JSON.stringify(ST), t: ST.t || Date.now() }, progSummary()), { merge: true }); } catch (e) { }
     fbBusy = false;
   }, now ? 50 : 1500);
 }
 SAVE_HOOKS.push(() => fbPush());
+function progSummary() { const tg = {}; TERMS.forEach(t => (tg[t.id] = glStars(t.id))); return { stars: TERMS.reduce((s, t) => s + glStars(t.id), 0), crPts: ST.cr.pts, crWins: ST.cr.wins, crOps: ST.cr.ops, acDone: LESSONS.filter(l => ST.ac.done[l.id]).length, tg, last: Date.now() }; }
 const initials = u => ((u.ism || '?')[0] + ((u.fam || '')[0] || '')).toUpperCase();
 function drawUserBox() {
   const el = $('#userBox'); if (!el) return;
-  el.innerHTML = USER ? `<a href="#kirish" class="ubox"><span class="av">${esc(initials(USER))}</span><span class="un"><b>${esc((USER.ism + ' ' + USER.fam).trim())}</b><span>${esc(USER.email || 'Shu qurilmadagi profil')}</span></span></a>` : `<a href="#kirish" class="btn pri sm" style="width:100%">${I('lock')}Kirish / Roʻyxatdan oʻtish</a>`;
+  el.innerHTML = USER ? `<a href="#kirish" class="ubox"><span class="av">${esc(initials(USER))}</span><span class="un"><b>${esc((USER.ism + ' ' + USER.fam).trim())}</b><span>${esc(EDU(USER) || USER.email || 'Shu qurilmadagi profil')}</span></span></a>${isAdmin() ? `<a href="#admin" class="btn sm" style="width:100%;margin-top:6px">${I('bars')}Admin panel</a>` : ''}` : `<a href="#kirish" class="btn pri sm" style="width:100%">${I('lock')}Kirish / Roʻyxatdan oʻtish</a>`;
 }
 async function signOut() {
   if (FB && FB.auth.currentUser) { await FB.auth.signOut(); }
@@ -2456,6 +2466,7 @@ function authView(v) {
     <div class="or"><span>yoki pochta orqali</span></div>
     <form id="auF" novalidate>
       ${AUTH_TAB === 'reg' ? `<div class="grid g2"><div class="field"><label for="auI">Ism</label><input type="text" id="auI" autocomplete="given-name" maxlength="40" required></div><div class="field"><label for="auL">Familiya</label><input type="text" id="auL" autocomplete="family-name" maxlength="40" required></div></div>` : ''}
+      ${AUTH_TAB === 'reg' ? eduFields({}) : ''}
       <div class="field" style="margin-top:10px"><label for="auE">Elektron pochta</label><input type="text" id="auE" inputmode="email" autocomplete="email" placeholder="ism@pochta.uz" maxlength="80"></div>
       <button class="btn pri" type="submit" style="width:100%;margin-top:14px">${on ? (AUTH_TAB === 'reg' ? 'Roʻyxatdan oʻtish — pochtaga havola yuborish' : 'Pochtaga kirish havolasini yuborish') : (AUTH_TAB === 'reg' ? 'Roʻyxatdan oʻtish' : 'Kirish')}</button>
       <p class="small mute" style="margin:10px 0 0">${on ? 'Parol kerak emas: pochtangizga bir martalik kirish havolasi keladi, uni bosganingizda hisobingizga kirasiz.' : 'Parol kerak emas. Maʼlumotlaringiz faqat shu brauzerda saqlanadi.'}</p>
@@ -2472,16 +2483,18 @@ function authView(v) {
   $('#auF').onsubmit = async e => {
     e.preventDefault();
     const em = $('#auE').value.trim(), ism = AUTH_TAB === 'reg' ? $('#auI').value.trim() : '', fam = AUTH_TAB === 'reg' ? $('#auL').value.trim() : '';
+    const ed = AUTH_TAB === 'reg' ? readEdu() : {};
     const msg = $('#auM');
     if (AUTH_TAB === 'reg' && (ism.length < 2 || fam.length < 2)) { msg.innerHTML = '<span class="neg">Ism va familiyani kiriting.</span>'; return; }
+    if (AUTH_TAB === 'reg' && (!ed.univ || !ed.fak || !ed.guruh)) { msg.innerHTML = '<span class="neg">Universitet, fakultet va guruhni kiriting.</span>'; return; }
     if (!EMAIL_RE.test(em)) { msg.innerHTML = '<span class="neg">Pochta manzilini toʻgʻri kiriting.</span>'; return; }
     if (!on) {
       if (AUTH_TAB === 'in' && !(ST.prof && ST.prof.email && ST.prof.email.toLowerCase() === em.toLowerCase())) { msg.innerHTML = '<span class="neg">Bu qurilmada bunday profil topilmadi — “Roʻyxatdan oʻtish”ni tanlang.</span>'; return; }
-      if (AUTH_TAB === 'reg') { ST.prof = { ism, fam, email: em, t: Date.now() }; if (!ST.set.name) ST.set.name = ism + ' ' + fam; save(); }
+      if (AUTH_TAB === 'reg') { ST.prof = Object.assign({ ism, fam, email: em, t: Date.now() }, ed); if (!ST.set.name) ST.set.name = ism + ' ' + fam; save(); }
       USER = userFromLocal(); drawUserBox(); toast(AUTH_TAB === 'reg' ? `Xush kelibsiz, ${ism}!` : 'Kirdingiz'); rerender(); return;
     }
     try {
-      localStorage.setItem('il:pending', JSON.stringify({ ism, fam, email: em }));
+      localStorage.setItem('il:pending', JSON.stringify(Object.assign({ ism, fam, email: em }, ed)));
       await FB.auth.sendSignInLinkToEmail(em, { url: location.origin + location.pathname + '#kirish', handleCodeInApp: true });
       msg.innerHTML = `<span class="pos">Havola <b>${esc(em)}</b> manziliga yuborildi. Pochtangizni oching (Spam papkasini ham tekshiring) va havolani bosing.</span>`;
     } catch (err) { msg.innerHTML = `<span class="neg">Havola yuborilmadi (${esc(err.code || 'xato')}). Qayta urinib koʻring.</span>`; }
@@ -2490,19 +2503,81 @@ function authView(v) {
 function profView(v) {
   const u = USER, stars = TERMS.reduce((s, t) => s + glStars(t.id), 0), acd = LESSONS.filter(l => ST.ac.done[l.id]).length;
   v.innerHTML = `
-<div class="pagehead"><div class="row"><span class="av lg">${esc(initials(u))}</span><div><h1 style="font-size:34px">${esc((u.ism + ' ' + u.fam).trim())}</h1><p style="margin:4px 0 0">${esc(u.email || '')} · ${u.prov === 'google' ? 'Google hisobi' : u.prov === 'email' ? 'Pochta orqali' : 'Shu qurilmadagi profil'}</p></div></div><button class="btn" id="pfOut">Hisobdan chiqish</button></div>
+<div class="pagehead"><div class="row"><span class="av lg">${esc(initials(u))}</span><div><h1 style="font-size:34px">${esc((u.ism + ' ' + u.fam).trim())}</h1><p style="margin:4px 0 0">${EDU(u) ? esc(EDU(u)) + '<br>' : ''}${esc(u.email || '')} · ${u.prov === 'google' ? 'Google hisobi' : u.prov === 'email' ? 'Pochta orqali' : 'Shu qurilmadagi profil'}</p></div></div><button class="btn" id="pfOut">Hisobdan chiqish</button></div>
 <div class="grid g4 keep">${[['Atamalar yulduzlari', stars + ' / ' + TERMS.length * 3, '#atamalar'], ['Inqiroz darajasi', crRank(ST.cr.pts).n, '#inqiroz'], ['Akademiya', acd + ' / ' + LESSONS.length, '#akademiya'], ['Loyihalar', ST.pr.length, '#loyihalar']].map(x => `<a class="card stat" href="${x[2]}" style="text-decoration:none;color:inherit"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></a>`).join('')}</div>
 <div class="grid g2" style="margin-top:16px">
-  <section class="card"><h3>Profilni tahrirlash</h3><div class="grid g2" style="margin-top:10px"><div class="field"><label for="pfI">Ism</label><input type="text" id="pfI" value="${esc(u.ism)}" maxlength="40"></div><div class="field"><label for="pfL">Familiya</label><input type="text" id="pfL" value="${esc(u.fam)}" maxlength="40"></div></div><button class="btn pri" id="pfSave" style="margin-top:12px">${I('save')}Saqlash</button></section>
+  <section class="card"><h3>Profilni tahrirlash</h3><div class="grid g2" style="margin-top:10px"><div class="field"><label for="pfI">Ism</label><input type="text" id="pfI" value="${esc(u.ism)}" maxlength="40"></div><div class="field"><label for="pfL">Familiya</label><input type="text" id="pfL" value="${esc(u.fam)}" maxlength="40"></div></div>${eduFields(u)}<button class="btn pri" id="pfSave" style="margin-top:12px">${I('save')}Saqlash</button></section>
   <section class="card"><h3>Saqlash</h3><p class="mute">${u.uid ? 'Natijalaringiz hisobingizga bogʻlangan va istalgan qurilmada kirganingizda tiklanadi.' : 'Natijalaringiz shu brauzerda saqlanadi. Boshqa qurilmaga oʻtkazish uchun Loyihalar boʻlimidan eksport qiling.'}</p></section>
 </div>`;
   $('#pfOut').onclick = signOut;
   $('#pfSave').onclick = async () => {
-    const ism = $('#pfI').value.trim(), fam = $('#pfL').value.trim(); if (ism.length < 2) { toast('Ismni kiriting'); return; }
-    if (u.uid && FB) { USER.ism = ism; USER.fam = fam; await saveProfile({ ism, fam, email: u.email }); }
-    else { ST.prof = Object.assign({}, ST.prof, { ism, fam }); USER = userFromLocal(); }
+    const ism = $('#pfI').value.trim(), fam = $('#pfL').value.trim(), ed = readEdu(); if (ism.length < 2) { toast('Ismni kiriting'); return; }
+    if (!ed.univ || !ed.fak || !ed.guruh) { toast('Universitet, fakultet va guruhni kiriting'); return; }
+    if (u.uid && FB) { Object.assign(USER, { ism, fam }, ed); await saveProfile(Object.assign({ ism, fam, email: u.email }, ed)); fbPush(true); }
+    else { ST.prof = Object.assign({}, ST.prof, { ism, fam }, ed); USER = userFromLocal(); }
     ST.set.name = (ism + ' ' + fam).trim(); save(); drawUserBox(); toast('Saqlandi'); rerender();
   };
+}
+
+function eduFields(u) {
+  return `<div class="field" style="margin-top:10px"><label for="auU">Universitet</label><input type="text" id="auU" list="univList" maxlength="90" value="${esc(u.univ || '')}" placeholder="Roʻyxatdan tanlang yoki yozing"><datalist id="univList">${UNIVS.map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>
+  <div class="grid g2" style="margin-top:10px"><div class="field"><label for="auK">Fakultet</label><input type="text" id="auK" maxlength="80" value="${esc(u.fak || '')}" placeholder="Masalan: Iqtisodiyot"></div><div class="field"><label for="auG2">Guruh</label><input type="text" id="auG2" maxlength="30" value="${esc(u.guruh || '')}" placeholder="Masalan: IQ-21"></div></div>`;
+}
+function readEdu() { const g = id => (($('#' + id) || {}).value || '').trim(); return { univ: g('auU'), fak: g('auK'), guruh: g('auG2').toUpperCase() }; }
+/* ========== ADMIN PANEL ========== */
+let ADM = { rows: null, univ: '', fak: '', guruh: '', q: '', sort: 'stars' };
+PAGES.admin = {
+  title: 'Admin panel',
+  render(v) {
+    if (!AUTH_ON()) return admInfo(v);
+    if (!USER || !USER.uid) { v.innerHTML = `<div class="card empty">${I('lock')}<h3>Admin panelga kirish uchun hisobingizga kiring</h3><a class="btn pri" href="#kirish" style="margin-top:12px">Kirish</a></div>`; return; }
+    if (!isAdmin()) { v.innerHTML = `<div class="card empty">${I('lock')}<h3>Ruxsat yoʻq</h3><p>Bu sahifa faqat administratorlar uchun.</p></div>`; return; }
+    admView(v);
+  }
+};
+function admInfo(v) {
+  v.innerHTML = `<div class="pagehead"><div><h1>Admin panel</h1><p>Oʻqituvchi yoki administrator bu yerda barcha roʻyxatdan oʻtgan talabalarni universitet, fakultet va guruh boʻyicha koʻradi.</p></div></div>
+  <div class="note a" style="margin-bottom:16px">${I('info')} Admin panel umumiy maʼlumotlar bazasi (Firebase) ulangandan keyin ishlaydi. Hozir har bir talabaning profili faqat oʻz brauzerida saqlanadi.</div>
+  <div class="grid g3">${[['Talabalar roʻyxati', 'Ism-familiya, pochta, universitet, fakultet, guruh va oxirgi faollik vaqti.'], ['Natijalar', 'Atamalar oʻyinidagi yulduzlar, inqiroz reytingi, akademiya darslari — har bir talaba va har bir atama boʻyicha.'], ['Guruh tahlili', 'Universitet, fakultet va guruh boʻyicha filtr, guruhlarning oʻrtacha natijasi, Excel uchun CSV eksport.']].map(x => `<div class="card"><h3>${x[0]}</h3><p class="mute small">${x[1]}</p></div>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>Qanday ochiladi</h3><ol class="lst"><li>Firebase ulangach, admin pochta manzili (masalan, sizning Google hisobingiz) administratorlar roʻyxatiga qoʻshiladi.</li><li>Saytga shu Google hisobi bilan kirasiz.</li><li>Chap menyuda “Admin panel” tugmasi paydo boʻladi yoki manzil oxiriga <b>#admin</b> yozasiz.</li></ol></div>`;
+}
+async function admLoad() {
+  const snap = await FB.db.collection('users').get();
+  ADM.rows = snap.docs.map(d => { const x = d.data(); return { uid: d.id, ism: x.ism || '', fam: x.fam || '', email: x.email || '', univ: x.univ || '—', fak: x.fak || '—', guruh: x.guruh || '—', stars: x.stars || 0, crPts: x.crPts || 0, crWins: x.crWins || 0, acDone: x.acDone || 0, tg: x.tg || {}, last: x.last || x.t || 0 }; });
+}
+async function admView(v) {
+  v.innerHTML = `<div class="pagehead"><div><h1>Admin panel</h1><p>Roʻyxatdan oʻtgan talabalar va ularning natijalari.</p></div><div class="row"><button class="btn" id="admRe">${I('reset')}Yangilash</button><button class="btn pri" id="admCsv">${I('down')}CSV (Excel)</button></div></div><div id="admBody"><div class="empty">Yuklanmoqda…</div></div>`;
+  $('#admRe').onclick = async () => { ADM.rows = null; admView(v); };
+  try { if (!ADM.rows) await admLoad(); } catch (e) { $('#admBody').innerHTML = `<div class="note r">Maʼlumotlarni oʻqib boʻlmadi (${esc(e.code || e.message)}). Maʼlumotlar bazasi qoidalarida bu pochta admin sifatida koʻrsatilganini tekshiring.</div>`; return; }
+  admDraw();
+  $('#admCsv').onclick = () => {
+    const R = admFiltered(), hd = ['Ism', 'Familiya', 'Pochta', 'Universitet', 'Fakultet', 'Guruh', 'Yulduzlar (54 dan)', 'Inqiroz balli', 'Inqiroz gʻalabalari', 'Darslar (10 dan)', 'Oxirgi faollik'].concat(TERMS.map(t => t.n));
+    const q = x => '"' + String(x ?? '').replace(/"/g, '""') + '"';
+    const csv = '\ufeff' + [hd.map(q).join(';')].concat(R.map(r => [r.ism, r.fam, r.email, r.univ, r.fak, r.guruh, r.stars, r.crPts, r.crWins, r.acDone, r.last ? new Date(r.last).toLocaleString('uz') : ''].concat(TERMS.map(t => r.tg[t.id] || 0)).map(q).join(';'))).join('\n');
+    saveFile('talabalar-' + today() + '.csv', csv);
+  };
+}
+function admFiltered() {
+  const q = ADM.q.toLowerCase();
+  return ADM.rows.filter(r => (!ADM.univ || r.univ === ADM.univ) && (!ADM.fak || r.fak === ADM.fak) && (!ADM.guruh || r.guruh === ADM.guruh) && (!q || (r.ism + ' ' + r.fam + ' ' + r.email).toLowerCase().includes(q))).sort((a, b) => ADM.sort === 'name' ? (a.fam + a.ism).localeCompare(b.fam + b.ism, 'uz') : ADM.sort === 'last' ? b.last - a.last : (b[ADM.sort] || 0) - (a[ADM.sort] || 0));
+}
+function admDraw() {
+  const el = $('#admBody'); if (!el) return;
+  const all = ADM.rows, uniq = (k, f) => [...new Set(all.filter(f || (() => 1)).map(r => r[k]))].sort((a, b) => a.localeCompare(b, 'uz'));
+  const R = admFiltered(), wk = Date.now() - 7 * 864e5;
+  const groups = {}; R.forEach(r => { const g = r.univ + ' · ' + r.guruh; (groups[g] = groups[g] || []).push(r); });
+  const gl = Object.entries(groups).map(([g, a]) => [g, a.length, avg(a.map(x => x.stars))]).sort((a, b) => b[2] - a[2]).slice(0, 12);
+  const sel = (id, lab, vals, cur) => `<div class="field"><label for="${id}">${lab}</label><select id="${id}"><option value="">Hammasi</option>${vals.map(x => `<option ${x === cur ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`;
+  el.innerHTML = `<div class="grid g4 keep">${[['Talabalar', R.length], ['Oxirgi 7 kunda faol', R.filter(r => r.last > wk).length], ['Oʻrtacha yulduz', fmt(avg(R.map(r => r.stars)) || 0, 1) + ' / 54'], ['Darslarni tugatganlar', R.filter(r => r.acDone >= LESSONS.length).length]].map(x => `<div class="card stat"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><div class="grid g4">${sel('adU', 'Universitet', uniq('univ'), ADM.univ)}${sel('adF', 'Fakultet', uniq('fak', r => !ADM.univ || r.univ === ADM.univ), ADM.fak)}${sel('adG', 'Guruh', uniq('guruh', r => (!ADM.univ || r.univ === ADM.univ) && (!ADM.fak || r.fak === ADM.fak)), ADM.guruh)}<div class="field"><label for="adQ">Qidirish</label><input type="search" id="adQ" value="${esc(ADM.q)}" placeholder="Ism yoki pochta"></div></div></div>
+  ${gl.length > 1 ? `<div class="card" style="margin-top:16px"><h3>Guruhlar boʻyicha oʻrtacha yulduz</h3><div class="gbars">${gl.map(g => `<div class="gb"><span>${esc(g[0])} <span class="mute small">(${g[1]})</span></span><div class="bar"><i style="width:${g[2] / 54 * 100}%"></i></div><b class="num">${fmt(g[2], 1)}</b></div>`).join('')}</div></div>` : ''}
+  <div class="card pad0" style="margin-top:16px"><div class="scroll"><table class="stack"><thead><tr><th data-s="name">Talaba</th><th>Universitet</th><th>Fakultet</th><th>Guruh</th><th class="r" data-s="stars">Yulduzlar</th><th class="r" data-s="crPts">Inqiroz</th><th class="r" data-s="acDone">Darslar</th><th class="r" data-s="last">Faollik</th></tr></thead><tbody>${R.map(r => `<tr data-u="${esc(r.uid)}" style="cursor:pointer"><td><b>${esc(r.ism + ' ' + r.fam)}</b><div class="small mute">${esc(r.email)}</div></td><td>${esc(r.univ)}</td><td>${esc(r.fak)}</td><td>${esc(r.guruh)}</td><td class="r">${r.stars}</td><td class="r">${fmt(r.crPts, 0)}</td><td class="r">${r.acDone}/${LESSONS.length}</td><td class="r small">${r.last ? dateUz(r.last) : '—'}</td></tr>`).join('') || '<tr><td colspan="8" class="mute">Hech kim topilmadi</td></tr>'}</tbody></table></div></div>`;
+  $('#adU').onchange = e => { ADM.univ = e.target.value; ADM.fak = ''; ADM.guruh = ''; admDraw(); };
+  $('#adF').onchange = e => { ADM.fak = e.target.value; ADM.guruh = ''; admDraw(); };
+  $('#adG').onchange = e => { ADM.guruh = e.target.value; admDraw(); };
+  $('#adQ').oninput = e => { ADM.q = e.target.value; clearTimeout(ADM.t); ADM.t = setTimeout(() => { admDraw(); const q = $('#adQ'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }, 300); };
+  $$('th[data-s]', el).forEach(th => th.onclick = () => { ADM.sort = th.dataset.s; admDraw(); });
+  $('tbody', el).onclick = e => { const tr = e.target.closest('[data-u]'); if (!tr) return; const r = ADM.rows.find(x => x.uid === tr.dataset.u); modal({ title: r.ism + ' ' + r.fam, wide: true, body: `<p class="mute">${esc(r.email)} · ${esc(r.univ)} · ${esc(r.fak)} · ${esc(r.guruh)}</p><div class="grid g3 keep selk">${[['Yulduzlar', r.stars + ' / 54'], ['Inqiroz balli', fmt(r.crPts, 0) + ' (' + r.crWins + ' gʻalaba)'], ['Darslar', r.acDone + ' / ' + LESSONS.length]].map(x => `<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div><h4 style="margin:16px 0 8px">Atamalar boʻyicha</h4><div class="tgrid">${TERMS.map(t => `<div><span>${esc(t.n)}</span><span class="stars">${[0, 1, 2].map(i => `<i class="${i < (r.tg[t.id] || 0) ? 'on' : ''}"></i>`).join('')}</span></div>`).join('')}</div>` }); };
 }
 
 /* ========== BOSH SAHIFA ========== */
