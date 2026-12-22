@@ -356,6 +356,11 @@ a.chip{text-decoration:none}
 .nudge>.iconbtn svg{width:16px;height:16px}
 .nudge b{display:block;padding-right:24px}
 .pbar{height:6px;border-radius:9px;background:var(--soft);margin-top:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--green);border-radius:9px}
+.rcbox{display:grid;justify-items:center;gap:6px;margin-top:8px;padding:16px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;color:var(--mute);font-weight:600;text-align:center}
+.rcbox:hover{border-color:var(--green);color:var(--gdeep)}
+.rcbox span{display:inline-flex;align-items:center;gap:6px}.rcbox svg{width:18px;height:18px}
+.rcbox img{max-height:220px;max-width:100%;border-radius:8px}
+.rcimg{display:block;max-width:100%;max-height:60vh;margin:14px auto 0;border-radius:10px;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -2732,7 +2737,7 @@ ${on && USER && pr ? `<div class="note g" style="margin-bottom:16px">${I('check'
     <p class="small" style="margin:8px 0"><b>Maʼmun universiteti</b> talaba va xodimlari <b>${MAMUN_DOMAIN.slice(1)}</b> pochtasi bilan kirsa — <b>${MAMUN_DISC}% chegirma</b> avtomatik qoʻllanadi.${isMamun() ? ' <span class="chip g">Sizga qoʻllandi</span>' : ''}</p>
     <form id="prF" class="row" style="margin-top:10px"><input type="text" id="prC" placeholder="Promokod" maxlength="24" style="flex:1;text-transform:uppercase" value="${esc(PROMO ? PROMO.code : '')}"><button class="btn" type="submit">Qoʻllash</button></form><p class="small" id="prM" style="margin:6px 0 0">${PROMO ? `<span class="pos">${esc(PROMO.code)}: ${PROMO.disc}% chegirma qoʻllandi.</span>` : ''}</p>
   </section>
-  <section class="card"><h3>Qanday toʻlanadi</h3><ol class="lst small"><li>Tarifni tanlang — summa va karta raqami chiqadi.</li><li>Kartaga oʻtkazing va chekni Telegram orqali yuboring.</li><li>“Toʻlov qildim” tugmasini bosing — administrator tekshirib, Premiumni yoqadi.</li></ol><div id="myPays"></div></section>
+  <section class="card"><h3>Qanday toʻlanadi</h3><ol class="lst small"><li>Tarifni tanlang — summa va karta raqami chiqadi.</li><li>Kartaga oʻtkazing va chekning rasmini (skrinshotini) shu yerda yuklang.</li><li>“Yuborish”ni bosing — administrator chekni koʻrib, Premiumni yoqadi.</li></ol><div id="myPays"></div></section>
 </div>
 <div class="card pad0" style="margin-top:16px"><div class="scroll"><table class="ftable"><thead><tr><th>Imkoniyat</th><th class="c">Bepul</th><th class="c">Premium</th></tr></thead><tbody>${feats.map(f => `<tr><td>${esc(f[0])}</td><td class="c">${cell(f[1])}</td><td class="c">${cell(f[2])}</td></tr>`).join('')}</tbody></table></div></div>`;
     v.onclick = e => { const b = e.target.closest('[data-buy]'); if (b) premBuy(b.dataset.buy); if (e.target.closest('#trGo')) startTrial(); };
@@ -2775,21 +2780,36 @@ async function premBuy(plan) {
   if (!USER || !USER.uid) { toast('Avval roʻyxatdan oʻting yoki kiring'); go('kirish'); return; }
   const cfg = await payCfg(true), d = curDisc(), amt = rd2(PRICE[plan] * (1 - d / 100));
   const code = 'IL-' + USER.uid.slice(0, 6).toUpperCase() + '-' + plan.toUpperCase();
-  const tg = (cfg.tg || '').replace(/^@/, '').replace(/^https?:\/\/t\.me\//, '').trim();
-  const tgUrl = tg ? `https://t.me/${encodeURIComponent(tg)}${/bot$/i.test(tg) ? '?start=' + encodeURIComponent(code) : ''}` : '';
+  let RC = null;
   const som = cfg.kurs ? Math.round(amt * cfg.kurs / 1000) * 1000 : 0;
   const ok = await modal({ title: `${PLAN_N[plan]} Premium — ${pUsd(amt)}`, wide: true, body: `
 <div class="grid g3 keep selk"><div><div class="k">Tarif</div><div class="v">${PLAN_N[plan]} (${PLAN_D[plan]} kun)</div></div><div><div class="k">Summa</div><div class="v">${pUsd(amt)}${som ? `<span class="small mute"> ≈ ${fmt(som, 0)} soʻm</span>` : ''}</div></div><div><div class="k">Chegirma</div><div class="v">${d ? d + '%' : '—'}</div></div></div>
 <ol class="paysteps">
   <li><b>Kartaga oʻtkazing</b>${cfg.karta ? `<div class="cardno"><span class="num">${esc(cfg.karta)}</span><button class="btn sm" type="button" id="cpK">Nusxalash</button></div><div class="small mute">${esc(cfg.egasi || '')}</div>` : '<div class="small neg">Toʻlov rekvizitlari hali kiritilmagan. Administrator bilan bogʻlaning.</div>'}</li>
-  <li><b>Chekni Telegram orqali yuboring.</b> Xabarga shu kodni yozing: <span class="chip">${code}</span>${tgUrl ? `<div style="margin-top:8px"><a class="btn sm" href="${tgUrl}" target="_blank" rel="noopener">Telegramda ochish — @${esc(tg)}</a></div>` : ''}</li>
-  <li><b>“Toʻlov qildim” tugmasini bosing.</b> Administrator chekni tekshirib, Premiumni yoqadi — odatda bir kun ichida.</li>
-</ol>`, actions: [{ label: 'Bekor qilish', v: null }, { label: 'Toʻlov qildim', kind: 'pri', v: 1 }], onOpen: dl => { const b = $('#cpK', dl); if (b) b.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(String(cfg.karta).replace(/\s/g, '')).then(() => toast('Karta raqami nusxalandi')); }; } });
+  <li><b>Chek rasmini yuklang</b><span class="small mute">Toʻlov ilovasidagi chek skrinshoti yoki rasmi. Toʻlov kodingiz: <span class="chip">${code}</span></span><label class="rcbox" id="rcBox"><input type="file" id="rcF" accept="image/*" hidden><img id="rcI" alt="Chek" hidden><span id="rcT">${I('plus')}Rasmni tanlash</span></label></li>
+  <li><b>“Yuborish”ni bosing.</b> Administrator chekni koʻrib, Premiumni yoqadi — odatda bir kun ichida. Holatni shu sahifada koʻrasiz.</li>
+</ol>`, actions: [{ label: 'Bekor qilish', v: null }, { label: 'Yuborish', kind: 'pri', v: () => { if (!RC) { toast('Avval chek rasmini yuklang'); return false; } return 1; } }], onOpen: dl => {
+    $('#rcF', dl).onchange = async e => { const f = e.target.files[0]; if (!f) return; if (!/^image\//.test(f.type)) { toast('Rasm faylini tanlang'); return; } const t = $('#rcT', dl), im = $('#rcI', dl); t.textContent = 'Tayyorlanmoqda…'; try { RC = await shrinkImg(f); im.src = RC; im.hidden = false; t.textContent = 'Boshqa rasm tanlash'; } catch (err) { RC = null; im.hidden = true; t.textContent = 'Rasmni oʻqib boʻlmadi — boshqasini tanlang'; } };
+    const b = $('#cpK', dl); if (b) b.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(String(cfg.karta).replace(/\s/g, '')).then(() => toast('Karta raqami nusxalandi')); }; } });
   if (!ok) return;
   try {
-    await FB.db.collection('payments').add({ uid: USER.uid, ism: USER.ism, fam: USER.fam, email: USER.email, role: USER.role || 'talaba', univ: USER.univ || '', plan, usd: amt, disc: d, promo: PROMO ? PROMO.code : (isMamun() ? 'MAMUN' : ''), code, status: 'kutilmoqda', t: Date.now() });
-    toast('Soʻrov yuborildi. Tasdiqlangach Premium avtomatik yoqiladi.'); rerender();
+    const ref = await FB.db.collection('payments').add({ uid: USER.uid, ism: USER.ism, fam: USER.fam, email: USER.email, role: USER.role || 'talaba', univ: USER.univ || '', plan, usd: amt, disc: d, promo: PROMO ? PROMO.code : (isMamun() ? 'MAMUN' : ''), code, chek: true, status: 'kutilmoqda', t: Date.now() });
+    await FB.db.collection('receipts').doc(ref.id).set({ uid: USER.uid, img: RC, t: Date.now() });
+    toast('Chek yuborildi. Tasdiqlangach Premium avtomatik yoqiladi.'); rerender();
   } catch (e) { toast('Soʻrovni yuborib boʻlmadi (' + (e.code || 'xato') + ')', 'err'); }
+}
+
+async function shrinkImg(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    for (const [mx, q] of [[1400, .75], [1100, .65], [850, .55], [650, .5]]) {
+      const k = Math.min(1, mx / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      const d = c.toDataURL('image/jpeg', q); if (d.length < 700000) return d;
+    }
+    throw new Error('katta');
+  } finally { URL.revokeObjectURL(url); }
 }
 
 /* ---------- XODIMLAR KABINETI ---------- */
@@ -2919,13 +2939,11 @@ async function admPays(el) {
   if (!ADM.pays) { el.innerHTML = '<div class="empty">Yuklanmoqda…</div>'; try { const q = await FB.db.collection('payments').orderBy('t', 'desc').limit(300).get(); ADM.pays = q.docs.map(d => Object.assign({ id: d.id }, d.data())); } catch (e) { el.innerHTML = `<div class="note r">Toʻlovlarni oʻqib boʻlmadi (${esc(e.code || e.message)}).</div>`; return; } }
   const P = ADM.pays, sum = P.filter(p => p.status === 'tasdiqlandi').reduce((s, p) => s + (p.usd || 0), 0);
   el.innerHTML = `<div class="grid g3 keep">${[['Kutilmoqda', P.filter(p => p.status === 'kutilmoqda').length], ['Tasdiqlangan', P.filter(p => p.status === 'tasdiqlandi').length], ['Jami tushum', pUsd(sum)]].map(x => `<div class="card stat"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>
-  <p class="small mute" style="margin:12px 0">Chekni Telegramda koʻrib, toʻlov kodini shu roʻyxat bilan solishtiring va tasdiqlang — Premium foydalanuvchiga darhol yoqiladi.</p>
-  <div class="card pad0"><div class="scroll"><table class="stack"><thead><tr><th>Sana</th><th>Foydalanuvchi</th><th>Tarif</th><th class="r">Summa</th><th>Kod</th><th>Holat</th><th></th></tr></thead><tbody>${P.map(p => `<tr><td class="small">${dateUz(p.t)}</td><td><b>${esc((p.ism || '') + ' ' + (p.fam || ''))}</b><div class="small mute">${esc(p.email || '')}${p.role === 'xodim' ? ' · xodim' : ''}<br>${esc(p.univ || '')}</div></td><td>${PLAN_N[p.plan] || p.plan}</td><td class="r"><b>${pUsd(p.usd || 0)}</b>${p.disc ? `<div class="small mute">−${p.disc}% ${esc(p.promo || '')}</div>` : ''}</td><td><span class="chip">${esc(p.code || '')}</span></td><td><span class="chip ${p.status === 'tasdiqlandi' ? 'g' : p.status === 'rad etildi' ? 'r' : 'a'}">${esc(p.status)}</span></td><td class="r">${p.status === 'kutilmoqda' ? `<div class="row" style="justify-content:flex-end"><button class="btn sm pri" data-ap="${p.id}">Tasdiqlash</button><button class="btn sm" data-rj="${p.id}">Rad etish</button></div>` : ''}</td></tr>`).join('') || '<tr><td colspan="7" class="mute">Hali toʻlov soʻrovlari yoʻq</td></tr>'}</tbody></table></div></div>`;
-  el.onclick = async e => {
-    const a = e.target.closest('[data-ap]'), j = e.target.closest('[data-rj]'); if (!a && !j) return;
-    const p = P.find(x => x.id === (a || j).dataset[a ? 'ap' : 'rj']); (a || j).disabled = true;
+  <p class="small mute" style="margin:12px 0">“Chek”ni bosib rasmni koʻring, summa va sanani tekshiring, keyin tasdiqlang — Premium foydalanuvchiga darhol yoqiladi.</p>
+  <div class="card pad0"><div class="scroll"><table class="stack"><thead><tr><th>Sana</th><th>Foydalanuvchi</th><th>Tarif</th><th class="r">Summa</th><th>Kod</th><th>Holat</th><th></th></tr></thead><tbody>${P.map(p => `<tr><td class="small">${dateUz(p.t)}</td><td><b>${esc((p.ism || '') + ' ' + (p.fam || ''))}</b><div class="small mute">${esc(p.email || '')}${p.role === 'xodim' ? ' · xodim' : ''}<br>${esc(p.univ || '')}</div></td><td>${PLAN_N[p.plan] || p.plan}</td><td class="r"><b>${pUsd(p.usd || 0)}</b>${p.disc ? `<div class="small mute">−${p.disc}% ${esc(p.promo || '')}</div>` : ''}</td><td><span class="chip">${esc(p.code || '')}</span></td><td><span class="chip ${p.status === 'tasdiqlandi' ? 'g' : p.status === 'rad etildi' ? 'r' : 'a'}">${esc(p.status)}</span></td><td class="r"><div class="row" style="justify-content:flex-end">${p.chek ? `<button class="btn sm" data-rc="${p.id}">${I('file')}Chek</button>` : ''}${p.status === 'kutilmoqda' ? `<button class="btn sm pri" data-ap="${p.id}">Tasdiqlash</button><button class="btn sm" data-rj="${p.id}">Rad etish</button>` : ''}</div></td></tr>`).join('') || '<tr><td colspan="7" class="mute">Hali toʻlov soʻrovlari yoʻq</td></tr>'}</tbody></table></div></div>`;
+  const act = async (p, ok) => {
     try {
-      if (a) {
+      if (ok) {
         const u = ADM.users.find(x => x.uid === p.uid), cur = u ? u.premUntil : 0, until = Math.max(Date.now(), cur || 0) + (PLAN_D[p.plan] || 30) * 864e5;
         const b = FB.db.batch();
         b.update(FB.db.collection('users').doc(p.uid), { premUntil: until, plan: p.plan === 'y' ? 'yillik' : 'oylik', premBy: USER.email });
@@ -2934,6 +2952,17 @@ async function admPays(el) {
       } else { await FB.db.collection('payments').doc(p.id).update({ status: 'rad etildi', by: USER.email, at: Date.now() }); p.status = 'rad etildi'; toast('Rad etildi'); }
     } catch (err) { toast('Saqlanmadi: ' + (err.code || 'xato'), 'err'); }
     admPays(el);
+  };
+  el.onclick = async e => {
+    const a = e.target.closest('[data-ap]'), j = e.target.closest('[data-rj]'), c = e.target.closest('[data-rc]');
+    if (c) {
+      const p = P.find(x => x.id === c.dataset.rc); let img = '';
+      try { const d = await FB.db.collection('receipts').doc(p.id).get(); if (d.exists) img = d.data().img; } catch (err) { }
+      const v = await modal({ title: `Chek — ${p.ism || ''} ${p.fam || ''}`, wide: true, body: `<div class="grid g3 keep selk"><div><div class="k">Tarif</div><div class="v">${PLAN_N[p.plan] || p.plan}</div></div><div><div class="k">Toʻlanishi kerak</div><div class="v">${pUsd(p.usd || 0)}</div></div><div><div class="k">Yuborilgan</div><div class="v" style="font-size:16px">${dateUz(p.t)}</div></div></div>${img ? `<a href="${img}" target="_blank" rel="noopener"><img src="${img}" alt="Toʻlov cheki" class="rcimg"></a>` : '<p class="neg">Chek rasmi topilmadi.</p>'}<p class="small mute" style="margin:8px 0 0">${esc(p.email || '')} · ${esc(p.univ || '')} · kod ${esc(p.code || '')}</p>`, actions: p.status === 'kutilmoqda' ? [{ label: 'Yopish', v: null }, { label: 'Rad etish', v: 'rj' }, { label: 'Tasdiqlash', kind: 'pri', v: 'ap' }] : [{ label: 'Yopish', v: null }] });
+      if (v) act(p, v === 'ap'); return;
+    }
+    if (!a && !j) return;
+    const p = P.find(x => x.id === (a || j).dataset[a ? 'ap' : 'rj']); (a || j).disabled = true; act(p, !!a);
   };
 }
 async function admPromos(el) {
@@ -2965,11 +2994,10 @@ async function admCfg(el) {
   el.innerHTML = `<form class="card" id="cfF" style="max-width:640px"><h3>Toʻlov sozlamalari</h3><p class="small mute">Bu maʼlumotlar Premium sotib olayotgan foydalanuvchiga toʻlov oynasida koʻrinadi.</p>
   <div class="field" style="margin-top:10px"><label for="cfK">Karta raqami</label><input type="text" id="cfK" maxlength="40" inputmode="numeric" value="${esc(c.karta || '')}" placeholder="8600 0000 0000 0000"></div>
   <div class="field" style="margin-top:10px"><label for="cfE">Karta egasi</label><input type="text" id="cfE" maxlength="60" value="${esc(c.egasi || '')}" placeholder="Ism Familiya"></div>
-  <div class="field" style="margin-top:10px"><label for="cfT">Chek yuboriladigan Telegram (bot yoki akkaunt)</label><input type="text" id="cfT" maxlength="60" value="${esc(c.tg || '')}" placeholder="@iqtisodlab_bot"><p class="small mute" style="margin:4px 0 0">Nomi “bot” bilan tugasa, toʻlov kodi botga avtomatik uzatiladi.</p></div>
   <div class="field" style="margin-top:10px"><label for="cfR">Dollar kursi, soʻm (ixtiyoriy)</label><input type="number" id="cfR" min="0" step="1" value="${c.kurs || ''}" placeholder="Masalan: 12500"><p class="small mute" style="margin:4px 0 0">Kiritilsa, narx yonida soʻmdagi taxminiy summa koʻrsatiladi.</p></div>
   <button class="btn pri" type="submit" style="margin-top:14px">${I('save')}Saqlash</button></form>`;
   $('#cfF').onsubmit = async e => {
-    e.preventDefault(); const d = { karta: $('#cfK').value.trim(), egasi: $('#cfE').value.trim(), tg: $('#cfT').value.trim().replace(/^https?:\/\/t\.me\//, '').replace(/^@/, ''), kurs: Math.max(0, Math.round(+$('#cfR').value || 0)), t: Date.now() };
+    e.preventDefault(); const d = { karta: $('#cfK').value.trim(), egasi: $('#cfE').value.trim(), kurs: Math.max(0, Math.round(+$('#cfR').value || 0)), t: Date.now() };
     try { await FB.db.collection('config').doc('pay').set(d, { merge: true }); PAYCFG = d; toast('Saqlandi'); } catch (err) { toast('Saqlanmadi: ' + (err.code || 'xato'), 'err'); }
   };
 }
