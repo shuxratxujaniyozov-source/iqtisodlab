@@ -282,6 +282,38 @@ input[type=range]:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:640px){.g3.keep{grid-template-columns:repeat(3,minmax(0,1fr))}.cbk .v{font-size:18px}.cbk>div{padding:8px}}
 .btn.pri,.msg.me{color:light-dark(#fff,#03140b)}
 .ticker{background:light-dark(#00a862,#0d6b42)}.tksrc{background:linear-gradient(90deg,transparent,light-dark(#00a862,#0d6b42) 30%)}
+/* atamalar */
+.tq{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:5px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);font:700 11px/1 Inter,sans-serif;cursor:pointer;vertical-align:1px;padding:0;flex:none}
+.tq:hover{background:var(--green);border-color:var(--green);color:#fff}
+.glprog .st1{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px;margin-right:4px}
+.glh{margin:24px 0 10px;font-size:17px;color:var(--mute)}
+.term{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}.term:hover{border-color:var(--green)}.term h3{font-size:17px}.term p{margin:0}
+.stars{display:flex;gap:3px}.stars i{width:12px;height:12px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:var(--line)}.stars i.on{background:var(--amber)}
+.termv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1000px){.termv{grid-template-columns:minmax(0,1fr)}}
+.tcard h4,.updn h4{display:flex;gap:8px;align-items:center;margin-bottom:6px}.tcard h4 svg{width:17px;height:17px;color:var(--green)}.tcard p{margin:0}
+.updn ul{margin:4px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.updn .up{border-top:4px solid var(--green)}.updn .up h4{color:var(--gdeep)}.updn .dn{border-top:4px solid var(--red)}.updn .dn h4{color:var(--red)}
+.stagebox{position:sticky;top:76px;margin-top:14px}
+@media(max-width:1000px){.stagebox{position:static}}
+.stages{display:grid;gap:6px;margin:10px 0 14px}
+.stg{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;color:var(--ink)}
+.stg.on{border-color:var(--green);background:var(--mist)}.stg[disabled]{opacity:.55;cursor:not-allowed}
+.stg .sn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;flex:none}.stg .sn svg{width:15px;height:15px}
+.stg.done .sn{background:var(--green);color:#fff}
+.qopts.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:500px){.qopts.row3{grid-template-columns:minmax(0,1fr)}}
+.gauge{margin-top:12px;padding:12px;border-radius:12px;background:var(--soft)}.gbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:8px}.gbar i{display:block;height:100%;border-radius:6px;transition:width .15s}
+/* kirish */
+.authwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(20px,4vw,48px);align-items:center;max-width:1040px;margin:clamp(0px,3vw,30px) auto}
+@media(max-width:860px){.authwrap{grid-template-columns:minmax(0,1fr)}}
+.authcard{padding:24px}.gbtn{width:100%;margin-top:6px}
+.or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--mute);font-size:13px}.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+.ubox{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink)}.ubox:hover{background:var(--soft)}
+.av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:13px;flex:none}.av.lg{width:64px;height:64px;font-size:22px}
+.un{display:grid;line-height:1.25;min-width:0}.un b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.un span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note svg{width:16px;height:16px;vertical-align:-3px}
+a.chip{text-decoration:none}
 </style>
 </head>
 <body>
@@ -414,14 +446,16 @@ const I = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" 
 
 /* ---------- Saqlash: brauzer + (mavjud boʻlsa) Claude maʼlumotlar bazasi ---------- */
 const SKEY = 'iqtisodlab:v1';
-const DEFST = () => ({ v: 1, t: 0, ac: { done: {}, best: {} }, cr: { pts: 0, wins: 0, ops: 0, streak: 0, best: 0, camp: 0, res: {} }, bc: { best: {}, runs: 0 }, dq: { last: '', streak: 0, day: '', pick: null }, pr: [], cu: [], set: { ev: true, timer: 30, name: '' } });
+const DEFST = () => ({ v: 1, t: 0, ac: { done: {}, best: {} }, cr: { pts: 0, wins: 0, ops: 0, streak: 0, best: 0, camp: 0, res: {} }, bc: { best: {}, runs: 0 }, dq: { last: '', streak: 0, day: '', pick: null }, pr: [], cu: [], gl: {}, prof: null, set: { ev: true, timer: 30, name: '' } });
 function mergeSt(s) { const d = DEFST(); if (!s || s.v !== 1) return d; for (const k in d) if (s[k] !== undefined) d[k] = (d[k] && typeof d[k] === 'object' && !Array.isArray(d[k])) ? Object.assign(d[k], s[k]) : s[k]; d.t = s.t || 0; return d; }
 let ST = (() => { try { return mergeSt(JSON.parse(localStorage.getItem(SKEY))); } catch (e) { return DEFST(); } })();
 let CLOUD = null, cloudBusy = false, cloudAgain = false, cloudTimer = 0;
+const SAVE_HOOKS = [];
 function save() {
   ST.t = Date.now();
   try { localStorage.setItem(SKEY, JSON.stringify(ST)); } catch (e) { }
   if (CLOUD) { clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudPush, 1200); }
+  SAVE_HOOKS.forEach(f => { try { f(); } catch (e) { } });
 }
 async function cloudPush() {
   if (!CLOUD) return;
@@ -533,6 +567,7 @@ const XLSX_SRC = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js
 const PAGES = {};
 const NAV = [
   { id: 'bosh', n: 'Bosh sahifa', i: 'home' },
+  { id: 'atamalar', n: 'Atamalar va oʻyinlar', i: 'book' },
   { id: 'tadqiqot', n: 'Tadqiqotchi', i: 'globe' },
   { id: 'simulyator', n: 'Simulyator', i: 'gauge' },
   { id: 'inqiroz', n: 'Inqiroz', i: 'alert' },
@@ -572,7 +607,7 @@ function route(keepScroll) {
 }
 function buildNav() {
   $('#nav').innerHTML = NAV.map(n => `<a href="#${n.id}" data-id="${n.id}">${I(n.i)}${esc(n.n)}</a>` + (n.sub ? n.sub.map(s => `<a href="#${s.id}" data-id="${s.id}" data-parent="${n.id}" class="sub">${esc(s.n)}</a>`).join('') : '')).join('');
-  $('#sidefoot').innerHTML = `<button id="sideSearch">${I('search')}Qidiruv</button><a href="#sozlamalar" data-id="sozlamalar">${I('sliders')}Sozlamalar</a>`;
+  $('#sidefoot').innerHTML = `<div id="userBox" style="margin-bottom:8px"></div><button id="sideSearch">${I('search')}Qidiruv</button><a href="#sozlamalar" data-id="sozlamalar">${I('sliders')}Sozlamalar</a>`;
   $('#menuBtn').innerHTML = I('menu');
   $('#searchBtn').innerHTML = `${I('search')}<span>Qidirish…</span><kbd>Ctrl K</kbd>`;
   $('#menuBtn').onclick = () => $('#app').classList.toggle('open');
@@ -628,6 +663,8 @@ function dateUz(ts) { const d = new Date(ts); const m = ['yanvar', 'fevral', 'ma
 function addProject(p) { ST.pr.unshift(Object.assign({ id: uid(), t: Date.now() }, p)); ST.pr = ST.pr.slice(0, 40); save(); toast('“' + p.name + '” loyihalarga saqlandi'); }
 
 /* ========== SIYOSAT SIMULYATORI: model ========== */
+/* Rasmiy asosiy stavkalar (tekshirilgan): qolgan mamlakatlarda — model bahosi */
+const POLICY_RATE = { UZB: { r: 14, src: 'Oʻzbekiston Markaziy banki, 2026-yil 16-dekabr qarori' } };
 const SPEND = [['edu', 'Taʼlim'], ['hea', 'Sogʻliqni saqlash'], ['inf', 'Infratuzilma'], ['soc', 'Ijtimoiy himoya'], ['def', 'Mudofaa va xavfsizlik']];
 function simBase(c) {
   const d = c.d, pc = val(d.pc[1], 5000), adv = pc > 25000;
@@ -635,9 +672,11 @@ function simBase(c) {
   const hg = c.h && c.h.g ? c.h.g.slice(-12, -1) : [];
   const gstar = clamp(val(median(hg), g0) * 0.6 + g0 * 0.4, 0.4, 7.5);
   const piT = adv ? 2 : 5;
-  const rstar = clamp(0.5 + 0.35 * gstar, 0.5, 3.5);
+  let rstar = clamp(0.5 + 0.35 * gstar, 0.5, 3.5);
   const cred0 = adv ? 0.8 : clamp(0.6 - pi0 / 60, 0.15, 0.6);
-  const i0 = clamp(Math.round((rstar + cred0 * piT + (1 - cred0) * pi0 + 0.5 * (pi0 - piT)) * 4) / 4, 0.25, 80);
+  let i0 = clamp(Math.round((rstar + cred0 * piT + (1 - cred0) * pi0 + 0.5 * (pi0 - piT)) * 4) / 4, 0.25, 80);
+  const pr = POLICY_RATE[c.iso];
+  if (pr) { i0 = pr.r; rstar = clamp(i0 - (cred0 * piT + (1 - cred0) * pi0 + 0.5 * (pi0 - piT)), 0.5, 6); }
   const G0 = adv ? 42 : pc > 10000 ? 33 : 26;
   const sp = { edu: 4.5, hea: adv ? 7 : 3.5, inf: adv ? 3 : 5, soc: adv ? 15 : 7, def: 2 };
   return {
@@ -743,7 +782,7 @@ function simNew(iso) {
 }
 const SLIDERS = {
   mon: [
-    ['i', 'Asosiy stavka', 0, 60, 0.25, v => pct(v, 2), 'Markaziy bankning qisqa muddatli foiz stavkasi'],
+    ['i', 'Asosiy stavka', 0, 60, 0.25, v => pct(v, 2), 'Markaziy bankning foiz stavkasi'],
     ['dm', 'Qoʻshimcha pul emissiyasi', -5, 15, 1, v => sgn(v, 0) + ' f.p.', 'Pul massasining odatiy oʻsishidan farqi (foiz punkti)'],
     ['rr', 'Majburiy zaxira normasi', 0, 25, 0.5, v => pct(v, 1), 'Banklar markaziy bankda saqlashi shart boʻlgan ulush'],
     ['fx', 'Valyuta intervensiyasi', -3, 3, 1, v => ['Kuchli sotish', 'Sotish', 'Biroz sotish', 'Yoʻq', 'Biroz xarid', 'Xarid', 'Kuchli xarid'][v + 3], 'Sotish milliy valyutani qoʻllaydi, xarid esa zaxirani toʻldiradi va kursni zaiflashtiradi']
@@ -818,9 +857,11 @@ function drawSl() {
   const base = { i: B.i0, dm: 0, rr: 10, fx: 0, pit: B.pit0, cit: B.cit0, vat: B.vat0, tar: B.tar0, exs: 0, lab: 0, bus: 0, ins: 0, ...B.sp0 };
   if (P.auto) P.i = simTaylor(B, SIMS.S);
   el.innerHTML = (SIM_TAB === 'mon' ? `<label class="tog" style="margin:4px 0 6px"><input type="checkbox" id="spAuto" ${P.auto ? 'checked' : ''}><span><b>Avtomatik stavka (Teylor qoidasi)</b><br><span class="small mute">Markaziy bank stavkani inflyatsiya va oʻsishga qarab oʻzi belgilaydi. Slayderni sursangiz, qoʻlda boshqaruvga oʻtasiz.</span></span></label>` : '')
-    + SLIDERS[SIM_TAB].map(s => slider('sp_' + s[0], s[1], P[s[0]], s[2], s[3], s[4], s[5], (s[6] ? s[6] + ' · ' : '') + 'Boshlangʻich: ' + s[5](base[s[0]]))).join('')
+    + SLIDERS[SIM_TAB].map(s => slider('sp_' + s[0], s[1], P[s[0]], s[2], s[3], s[4], s[5], (s[6] ? s[6] + ' · ' : '') + 'Boshlangʻich: ' + s[5](base[s[0]]) + (s[0] === 'i' ? (POLICY_RATE[B.iso] ? ' (rasmiy: ' + POLICY_RATE[B.iso].src + ')' : ' (model bahosi)') : ''))).join('')
     + (SIM_TAB === 'fis' ? `<div class="note" id="simFisc"></div>` : '');
   SLIDERS[SIM_TAB].forEach(s => { const inp = $('#sp_' + s[0]); inp.oninput = () => { P[s[0]] = +inp.value; $('#sp_' + s[0] + 'V').textContent = s[5](P[s[0]]); if (s[0] === 'i' && P.auto) { P.auto = false; $('#spAuto').checked = false; } drawInts(); drawFisc(); }; });
+  const SLT = { i: 'stavka', dm: 'pulmassa', fx: 'kurs', pit: 'soliq', cit: 'soliq', vat: 'soliq', tar: 'boj', edu: 'byudjet', hea: 'byudjet', inf: 'byudjet', soc: 'byudjet', def: 'byudjet' };
+  SLIDERS[SIM_TAB].forEach(s => { const l = $(`label[for=sp_${s[0]}]`); if (l && SLT[s[0]]) l.insertAdjacentHTML('beforeend', termBtn(SLT[s[0]])); });
   const au = $('#spAuto'); if (au) au.onchange = () => { P.auto = au.checked; if (P.auto) { P.i = simTaylor(B, SIMS.S); $('#sp_i').value = P.i; $('#sp_iV').textContent = pct(P.i, 2); } drawInts(); };
   drawFisc();
 }
@@ -836,7 +877,7 @@ function drawKpi() {
   $('#simTurn').textContent = S.t === 0 ? `${S.year}-yil · boshlangʻich holat` : `${S.year}-yil · ${S.t}-yurish`;
   const ph = phase(B, S); $('#simPhase').innerHTML = `<span class="chip ${ph[1]}">${ph[0]}</span>${S.ev ? ` <span class="chip b">${esc(S.ev)}</span>` : ''}`;
   const k = [['YaIM oʻsishi', S.g, 'g', 1], ['Inflyatsiya', S.pi, 'pi', -1], ['Ishsizlik', S.u, 'u', -1], ['Davlat qarzi', S.debt, 'debt', -1]];
-  $('#simKpi').innerHTML = k.map(([n, x, key, good]) => { const d = p ? x - p[key] : null; const cls = !d || Math.abs(d) < 0.05 ? 'mute' : (d * good > 0 ? 'pos' : 'neg'); return `<div class="kpi"><div class="k">${n}</div><div class="v">${key === 'g' ? sgnp(x) : key === 'debt' ? pct(x, 0) : pct(x)}</div><div class="d ${cls}">${d === null ? 'boshlangʻich' : (Math.abs(d) < 0.05 ? 'oʻzgarmadi' : sgn(d) + ' f.p.')}</div></div>`; }).join('');
+  $('#simKpi').innerHTML = k.map(([n, x, key, good]) => { const d = p ? x - p[key] : null; const cls = !d || Math.abs(d) < 0.05 ? 'mute' : (d * good > 0 ? 'pos' : 'neg'); return `<div class="kpi"><div class="k">${n}${termBtn({ g: 'osish', pi: 'inflyatsiya', u: 'ishsizlik', debt: 'qarz' }[key])}</div><div class="v">${key === 'g' ? sgnp(x) : key === 'debt' ? pct(x, 0) : pct(x)}</div><div class="d ${cls}">${d === null ? 'boshlangʻich' : (Math.abs(d) < 0.05 ? 'oʻzgarmadi' : sgn(d) + ' f.p.')}</div></div>`; }).join('');
 }
 function drawScore() {
   const { S, B } = SIMS; const sc = simScore(B, S); const [gr, verdict] = grade(sc.total);
@@ -1141,7 +1182,8 @@ function crMetric(k, S, G) {
   const g = G.sc.goal;
   const M = { g: ['YaIM oʻsishi', sgnp(S.g), S.g >= g.g], pi: ['Inflyatsiya', pct(S.pi), S.pi <= g.pi], u: ['Ishsizlik', pct(S.u), S.u <= g.u], debt: ['Davlat qarzi', pct(S.debt, 0), g.debt ? S.debt <= g.debt : S.debt < 120], res: ['Zaxiralar', S.res === null ? '—' : fmt(S.res, 1) + ' oy', S.res === null || S.res > 2], fx: ['Valyuta qadri', G.dollar ? 'dollar' : fmt(S.fx, 0), S.fx > 75 || G.dollar], conf: ['Ishonch', fmt(S.conf, 0) + '/100', S.conf >= 35], bank: ['Bank tizimi', fmt(S.bank, 0) + '/100', S.bank >= 40] }[k];
   const prev = G.hist.length > 1 ? G.hist[G.hist.length - 2] : null;
-  return `<div class="met ${M[2] ? '' : 'bad'}"><span>${M[0]}</span><b>${M[1]}</b></div>`;
+  const TM = { g: 'osish', pi: 'inflyatsiya', u: 'ishsizlik', debt: 'qarz', res: 'zaxira', fx: 'kurs' };
+  return `<div class="met ${M[2] ? '' : 'bad'}"><span>${M[0]}${termBtn(TM[k] || '')}</span><b>${M[1]}</b></div>`;
 }
 function crGameView(v) {
   const G = CRG, S = G.S, sc = G.sc;
@@ -1307,7 +1349,7 @@ function labForm() {
   <div class="field"><label for="labInd">Soha</label><select id="labInd">${INDUSTRIES.map(x => `<option value="${x.id}" ${x.id === LAB.ind ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select><span class="mute small">${esc(ind ? ind.d : '')}</span></div>
   <div class="field" style="margin-top:10px"><label for="labMs">Bozor tuzilmasi</label><select id="labMs">${Object.entries(MS).map(([k, m]) => `<option value="${k}" ${k === LAB.ms ? 'selected' : ''}>${m.n}</option>`).join('')}</select></div>
   <div class="field" style="margin-top:10px"><label for="labRef">Bazaviy mamlakat (narxlar shu yerda)</label>${countrySelect('labRef', LAB.ref, false)}</div>
-  <div style="margin-top:8px">${LAB_F.map(f => { const lim = f[0] === 'P' || f[0] === 'VC' ? [f[2], Math.max(f[3], LAB[f[0]] * 3)] : [f[2], f[3]]; return `<div class="sl"><div class="t"><label for="lf_${f[0]}">${f[1]}</label><input class="numin" type="number" id="lf_${f[0]}n" value="${LAB[f[0]]}" step="${labStep(f[0], LAB[f[0]])}" aria-label="${f[1]}"></div><input type="range" id="lf_${f[0]}" min="${lim[0]}" max="${lim[1]}" step="${labStep(f[0], LAB[f[0]])}" value="${LAB[f[0]]}"></div>`; }).join('')}</div>`;
+  <div style="margin-top:8px">${LAB_F.map(f => { const lim = f[0] === 'P' || f[0] === 'VC' ? [f[2], Math.max(f[3], LAB[f[0]] * 3)] : [f[2], f[3]]; return `<div class="sl"><div class="t"><label for="lf_${f[0]}">${f[1]}${f[0] === 'e' ? termBtn('elastik') : ''}</label><input class="numin" type="number" id="lf_${f[0]}n" value="${LAB[f[0]]}" step="${labStep(f[0], LAB[f[0]])}" aria-label="${f[1]}"></div><input type="range" id="lf_${f[0]}" min="${lim[0]}" max="${lim[1]}" step="${labStep(f[0], LAB[f[0]])}" value="${LAB[f[0]]}"></div>`; }).join('')}</div>`;
   $('#labInd').onchange = e => { labNew(e.target.value); labForm(); labDraw(); };
   $('#labMs').onchange = e => { LAB.ms = e.target.value; labDraw(); };
   $('#labRef').onchange = e => { LAB.ref = e.target.value; labForm(); labDraw(); };
@@ -1320,7 +1362,7 @@ function labForm() {
 let LAB_ROWS = [];
 function labDraw() {
   const R = labCalc(LAB), ref = getCountry(LAB.ref);
-  $('#labKpi').innerHTML = [['Oylik foyda', usd(R.prof), R.prof >= 0 ? 'pos' : 'neg', 'soliqdan oldin'], ['Marja', pct(R.margin), R.margin >= 0 ? 'pos' : 'neg', 'daromadga nisbatan'], ['Zararsizlik nuqtasi', isFinite(R.be) ? fmt(R.be, 0) + ' birlik' : 'yoʻq', isFinite(R.be) && R.be <= LAB.Q ? 'pos' : 'neg', isFinite(R.be) ? `rejaning ${fmt(R.be / LAB.Q * 100, 0)}%` : 'narx < xarajat'], ['Optimal narx', usd(R.Popt < 100 ? Math.round(R.Popt * 100) / 100 : R.Popt), '', MS[LAB.ms].n.toLowerCase()]].map(k => `<div class="card stat"><div class="k">${k[0]}</div><div class="v ${k[2]}">${k[1]}</div><div class="d mute">${k[3]}</div></div>`).join('');
+  $('#labKpi').innerHTML = [['Oylik foyda', usd(R.prof), R.prof >= 0 ? 'pos' : 'neg', 'soliqdan oldin'], ['Marja', pct(R.margin), R.margin >= 0 ? 'pos' : 'neg', 'daromadga nisbatan'], ['Zararsizlik nuqtasi', isFinite(R.be) ? fmt(R.be, 0) + ' birlik' : 'yoʻq', isFinite(R.be) && R.be <= LAB.Q ? 'pos' : 'neg', isFinite(R.be) ? `rejaning ${fmt(R.be / LAB.Q * 100, 0)}%` : 'narx < xarajat'], ['Optimal narx', usd(R.Popt < 100 ? Math.round(R.Popt * 100) / 100 : R.Popt), '', MS[LAB.ms].n.toLowerCase()]].map(k => `<div class="card stat"><div class="k">${k[0]}${termBtn({ 'Marja': 'marja', 'Zararsizlik nuqtasi': 'zararsiz' }[k[0]] || '')}</div><div class="v ${k[2]}">${k[1]}</div><div class="d mute">${k[3]}</div></div>`).join('');
   LAB_ROWS = COUNTRIES.map(c => labCountry(LAB, c, ref)).sort((a, b) => b.expv - a.expv);
   $('#labTop').innerHTML = LAB_ROWS.slice(0, 3).map((r, i) => `<div class="card topc"><div class="row between"><span class="mute small">${I('trophy')} ${i + 1}-oʻrin</span>${flag(r.c).replace('class="flag"', 'class="flag lg"')}</div><h3>${esc(r.c.n)}</h3><div class="disp ${r.expv >= 0 ? 'pos' : 'neg'}" style="font-size:24px">${usd(r.expv)}<span class="small mute"> /oy</span></div><div class="small mute">Marja ${pct(r.margin)} · Muvaffaqiyat ${fmt(r.p * 100, 0)}%</div><div class="row" style="margin-top:8px;gap:6px">${r.tags.slice(0, 3).map(t => `<span class="chip ${t[1]}">${t[0]}</span>`).join('')}</div></div>`).join('');
   labOut();
@@ -1807,9 +1849,9 @@ function cbWidget(el, iso = 'UZB') {
     const i = +$('#cbR', el).value; $('#cbRV', el).textContent = pct(i, 2);
     const R = run(i), last = R[2], b = base[2];
     const k = [['Inflyatsiya', last.pi, b.pi, -1], ['Ishsizlik', last.u, b.u, -1], ['YaIM oʻsishi', last.g, b.g, 1]];
-    $('#cbK', el).innerHTML = k.map(([n, x, y, good]) => { const d = x - y; return `<div><div class="k">${n}</div><div class="v">${n === 'YaIM oʻsishi' ? sgnp(x) : pct(x)}</div><div class="d ${Math.abs(d) < 0.05 ? 'mute' : d * good > 0 ? 'pos' : 'neg'}">${Math.abs(d) < 0.05 ? 'oʻzgarmaydi' : sgn(d) + ' f.p.'}</div></div>`; }).join('');
+    $('#cbK', el).innerHTML = k.map(([n, x, y, good]) => { const d = x - y; return `<div><div class="k">${n}${termBtn({ 'Inflyatsiya': 'inflyatsiya', 'Ishsizlik': 'ishsizlik', 'YaIM oʻsishi': 'osish' }[n])}</div><div class="v">${n === 'YaIM oʻsishi' ? sgnp(x) : pct(x)}</div><div class="d ${Math.abs(d) < 0.05 ? 'mute' : d * good > 0 ? 'pos' : 'neg'}">${Math.abs(d) < 0.05 ? 'oʻzgarmaydi' : sgn(d) + ' f.p.'}</div></div>`; }).join('');
     const di = i - B.i0;
-    $('#cbTxt', el).textContent = Math.abs(di) < 0.3 ? `Stavka boshlangʻich darajada (${pct(B.i0, 2)}, model bahosi). Slayderni suring: raqamlar ikki yildan keyingi holatni stavka oʻzgarmagan holat bilan solishtiradi.` : di > 0 ? `Stavkani ${fmt(di, 2)} f.p. oshirdingiz: kredit qimmatlashadi, talab sekinlashadi — inflyatsiya pasayadi, ammo oʻsish sekinlashib, ishsizlik oshadi.` : `Stavkani ${fmt(-di, 2)} f.p. pasaytirdingiz: kredit arzonlashadi, talab va oʻsish tezlashadi — lekin inflyatsiya yuqoriga koʻtariladi.`;
+    $('#cbTxt', el).textContent = Math.abs(di) < 0.3 ? `Stavka boshlangʻich darajada (${pct(B.i0, 2)}${POLICY_RATE[iso] ? ' — ' + POLICY_RATE[iso].src : ', model bahosi'}). Slayderni suring: raqamlar ikki yildan keyingi holatni stavka oʻzgarmagan holat bilan solishtiradi.` : di > 0 ? `Stavkani ${fmt(di, 2)} f.p. oshirdingiz: kredit qimmatlashadi, talab sekinlashadi — inflyatsiya pasayadi, ammo oʻsish sekinlashib, ishsizlik oshadi.` : `Stavkani ${fmt(-di, 2)} f.p. pasaytirdingiz: kredit arzonlashadi, talab va oʻsish tezlashadi — lekin inflyatsiya yuqoriga koʻtariladi.`;
     const T = theme();
     const data = { labels: R.map(s => s.year), datasets: [lineDS('Inflyatsiya (siz)', R.map(s => r2(s.pi)), T.red, { borderWidth: 3 }), lineDS('Inflyatsiya (stavka oʻzgarmasa)', base.map(s => r2(s.pi)), T.mute, { borderDash: [5, 4] }), lineDS('Oʻsish (siz)', R.map(s => r2(s.g)), T.green, { borderWidth: 3 })] };
     if (ch && CHARTS.has(ch)) { ch.data = data; ch.update('none'); } else ch = chart($('#cbCv', el), { type: 'line', data, options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } }, scales: { y: yPct() } } });
@@ -1867,7 +1909,7 @@ function acOverview(v) {
   </section>
   <section class="stack">
     <div class="card" id="dq"></div>
-    <div class="card cert ${all ? '' : 'locked'}"><div class="row">${I(all ? 'trophy' : 'lock')}<h3>Sertifikat</h3></div><p class="mute small">${all ? 'Tabriklaymiz! Barcha darslarni tugatdingiz. Ismingizni kiriting va sertifikatni PNG rasm sifatida yuklab oling.' : `Sertifikat barcha ${LESSONS.length} ta dars testidan oʻtgach ochiladi. Hozircha ${done} ta tugatilgan.`}</p>${all ? `<div class="field"><label for="certN">Ism-familiya</label><input type="text" id="certN" value="${esc(ST.set.name || '')}" maxlength="60"></div><button class="btn pri" id="certGo" style="margin-top:10px">${I('down')}Sertifikatni yuklab olish</button>` : ''}</div>
+    <div class="card cert ${all ? '' : 'locked'}"><div class="row">${I(all ? 'trophy' : 'lock')}<h3>Sertifikat</h3></div><p class="mute small">${all ? 'Tabriklaymiz! Barcha darslarni tugatdingiz. Ismingizni kiriting va sertifikatni PNG rasm sifatida yuklab oling.' : `Sertifikat barcha ${LESSONS.length} ta dars testidan oʻtgach ochiladi. Hozircha ${done} ta tugatilgan.`}</p>${all ? `<div class="field"><label for="certN">Ism-familiya</label><input type="text" id="certN" value="${esc(ST.set.name || (USER ? (USER.ism + ' ' + USER.fam).trim() : ''))}" maxlength="60"></div><button class="btn pri" id="certGo" style="margin-top:10px">${I('down')}Sertifikatni yuklab olish</button>` : ''}</div>
   </section>
 </div>`;
   dailyQ($('#dq'));
@@ -1947,6 +1989,7 @@ const SCALE = {
   debt: { b: [30, 60, 90, 120], c: DIV.slice().reverse(), l: ['< 30%', '30…60%', '60…90%', '90…120%', '> 120%'] },
   ca: { b: [-5, -2, 2, 5], c: DIV, l: ['< −5%', '−5…−2%', '−2…2%', '2…5%', '> 5%'] }
 };
+const EXT = { g: 'osish', inf: 'inflyatsiya', u: 'ishsizlik', pc: 'jonboshi', gdp: 'yaim', debt: 'qarz', ca: 'joriy', bal: 'byudjet' };
 const colOf = (k, x) => { if (!isNum(x)) return null; const s = SCALE[k]; let i = 0; while (i < s.b.length && x >= s.b[i]) i++; return s.c[i]; };
 const exRows = () => COUNTRIES.filter(c => (EXPL.reg === 'all' || c.r === EXPL.reg) && (!EXPL.q || c.n.toLowerCase().replace(/[ʻʼ']/g, '').includes(EXPL.q.toLowerCase().replace(/[ʻʼ']/g, ''))));
 PAGES.tadqiqot = {
@@ -1982,7 +2025,7 @@ function exDraw() {
   const cols = [['n', 'Mamlakat'], ['g', 'Oʻsish'], ['inf', 'Inflyatsiya'], ['u', 'Ishsizlik'], ['pc', 'Jon boshiga'], ['gdp', 'YaIM'], ['debt', 'Qarz'], ['ca', 'Joriy hisob']];
   const rows = R.slice().sort((a, b) => { if (EXPL.sk === 'n') return a.n.localeCompare(b.n, 'uz') * -EXPL.sd; const x = cv(a, EXPL.sk, yi), y = cv(b, EXPL.sk, yi); if (!isNum(x)) return 1; if (!isNum(y)) return -1; return (x - y) * EXPL.sd; });
   $('#exCnt').textContent = `${rows.length} ta mamlakat · ustun nomini bosib saralang`;
-  $('#exTbl').innerHTML = `<table><thead><tr>${cols.map(c => `<th data-sort="${c[0]}" class="${c[0] === 'n' ? '' : 'r'}">${c[1]}${EXPL.sk === c[0] ? (EXPL.sd > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(c => `<tr data-iso="${c.iso}" class="${c.iso === EXPL_SEL ? 'hl' : ''}" style="cursor:pointer"><td>${cname(c)}</td>${cols.slice(1).map(k => `<td class="r">${IND[k[0]].f(cv(c, k[0], yi))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('#exTbl').innerHTML = `<table><thead><tr>${cols.map(c => `<th data-sort="${c[0]}" class="${c[0] === 'n' ? '' : 'r'}">${c[1]}${EXT[c[0]] ? termBtn(EXT[c[0]]) : ''}${EXPL.sk === c[0] ? (EXPL.sd > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(c => `<tr data-iso="${c.iso}" class="${c.iso === EXPL_SEL ? 'hl' : ''}" style="cursor:pointer"><td>${cname(c)}</td>${cols.slice(1).map(k => `<td class="r">${IND[k[0]].f(cv(c, k[0], yi))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   $('#exTbl thead').onclick = e => { const th = e.target.closest('[data-sort]'); if (!th) return; const k = th.dataset.sort; if (EXPL.sk === k) EXPL.sd *= -1; else { EXPL.sk = k; EXPL.sd = k === 'n' ? -1 : -1; } exDraw(); };
   $('#exTbl tbody').onclick = e => { const tr = e.target.closest('[data-iso]'); if (!tr) return; EXPL_SEL = tr.dataset.iso; exSel(); exMapPaint(); exDraw(); $('#exSel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
   exMapPaint();
@@ -2009,7 +2052,7 @@ function exSel() {
   const el = $('#exSel'); if (!el) return; const c = BY[EXPL_SEL] || BY.UZB, yi = EXPL.yi;
   CHARTS.forEach(ch => { if (ch.canvas && ch.canvas.id === 'exCv') { ch.destroy(); CHARTS.delete(ch); } });
   el.innerHTML = `<div class="row between"><div class="row">${flag(c).replace('class="flag"', 'class="flag lg"')}<div><h2 style="font-size:24px">${esc(c.n)}</h2><div class="small mute">${REG[c.r]}</div></div></div></div>
-  <div class="grid g3 keep selk">${['g', 'inf', 'u', 'pc', 'debt', 'ca'].map(k => `<div><div class="k">${IND[k].n}</div><div class="v">${IND[k].f(cv(c, k, yi))}</div></div>`).join('')}</div>
+  <div class="grid g3 keep selk">${['g', 'inf', 'u', 'pc', 'debt', 'ca'].map(k => `<div><div class="k">${IND[k].n}${termBtn(EXT[k])}</div><div class="v">${IND[k].f(cv(c, k, yi))}</div></div>`).join('')}</div>
   <div class="small mute" style="margin:6px 0 8px">YaIM ${bn(cv(c, 'gdp', yi))} · aholi ${IND.pop.f(cv(c, 'pop', yi))} · foyda soligʻi ${pct(c.tax, 1)} · ${YEARS[yi]}${yi === 2 ? ' prognoz' : ''}</div>
   <div class="chartbox sm"><canvas id="exCv"></canvas></div><p class="src">2005–2025: haqiqiy/baholash, 2026: XVF prognozi</p>
   <div class="row" style="margin-top:10px"><button class="btn sm pri" id="exSim">${I('gauge')}Simulyatorda ochish</button><button class="btn sm" id="exAdd">${I('plus')}Solishtirishga qoʻshish</button></div>`;
@@ -2030,6 +2073,438 @@ function exCmp() {
   el.onclick = e => { const b = e.target.closest('[data-rm]'); if (b) { EXPL.cmp = EXPL.cmp.filter(x => x !== b.dataset.rm); exCmp(); } if (e.target.id === 'cmpClr') { EXPL.cmp = []; exCmp(); } };
 }
 
+/* ========== ATAMALAR LUGʻATI va 3 BOSQICHLI OʻYINLAR ========== */
+const TGROUP = { makro: 'Iqtisodiyot hajmi va farovonlik', pul: 'Pul va valyuta', davlat: 'Davlat moliyasi', tashqi: 'Tashqi savdo', biznes: 'Biznes koʻrsatkichlari' };
+const OSH = ['Oshadi', 'Kamayadi', 'Oʻzgarmaydi'];
+const UZ = () => BY.UZB;
+const TERMS = [
+  { id: 'yaim', g: 'makro', n: 'YaIM (yalpi ichki mahsulot)', sh: 'Mamlakatda bir yilda yaratilgan barcha tovar va xizmatlar qiymati.',
+    def: 'Mamlakat hududida maʼlum davrda (odatda bir yilda) ishlab chiqarilgan barcha yakuniy tovar va xizmatlarning bozor qiymati. U iqtisodiyotning “hajmi”ni koʻrsatadi.',
+    ms: '<b>YaIM = C + I + G + (X − M)</b> — isteʼmol + investitsiya + davlat xaridlari + sof eksport. Dollarda yoki soʻmda hisoblanadi.',
+    uz: () => `XVF baholashicha, 2025-yilda Oʻzbekiston YaIMi ${bn(cv(UZ(), 'gdp'))}.`,
+    up: ['Yangi ish oʻrinlari va daromadlar paydo boʻladi', 'Soliq tushumlari oshadi — davlat taʼlim va yoʻllarga koʻproq sarflay oladi', 'Davlat qarzining YaIMga nisbati pasayadi'],
+    dn: ['Korxonalar ishlab chiqarishni qisqartiradi, ishsizlik oshadi', 'Soliq tushumi kamayadi, byudjet taqchilligi kengayadi', 'Ketma-ket ikki chorak qisqarish odatda retsessiya deb ataladi'],
+    aff: ['osish', 'jonboshi', 'ishsizlik', 'qarz'], norm: 'YaIMning oʻzi uchun meʼyor yoʻq — muhimi uning barqaror oʻsishi va aholi soniga nisbati.',
+    ex: 'Oilangiz bir yilda topgan hamma narsani qoʻshsangiz — bu oilaning “YaIM”i. Mamlakat uchun ham xuddi shunday, faqat millionlab oila va korxonalar qoʻshiladi.',
+    q: [['Hukumat yoʻl qurilishiga xarajatni oshirdi (G oshdi). Boshqa narsa oʻzgarmasa, YaIM…', 0, 'G — YaIMning bir qismi; u oshsa, YaIM ham oshadi.'], ['Import oshdi, eksport oʻzgarmadi. Sof eksport (X − M)…', 1, 'Import (M) ayiriladi, shuning uchun sof eksport kamayadi.'], ['Aholi isteʼmoli (C) keskin qisqardi. YaIM…', 1, 'Isteʼmol YaIMning eng katta qismi; u qisqarsa, YaIM ham kamayadi.']] },
+  { id: 'osish', g: 'makro', n: 'Real YaIM oʻsishi', sh: 'Iqtisodiyot bir yilda narxlar oʻzgarishisiz necha foiz kengaygani.',
+    def: 'YaIMning bir yilda narxlar oʻzgarishini chiqarib tashlagan holda necha foizga oʻsgani. Iqtisodiyot haqiqatda kengayayotganini koʻrsatadi.',
+    ms: '<b>Real oʻsish ≈ nominal YaIM oʻsishi − inflyatsiya</b>, foizda.',
+    uz: () => `XVF maʼlumotlariga koʻra, Oʻzbekistonda real oʻsish 2025-yilda ${sgnp(cv(UZ(), 'g'))}, 2026-yil prognozi ${sgnp(cv(UZ(), 'g', 2))}.`,
+    up: ['Yangi ish oʻrinlari ochiladi, ishsizlik pasayadi', 'Daromad va turmush darajasi oshadi', 'Juda tez oʻsish iqtisodiyotni “qizdirib”, inflyatsiyani oshirishi mumkin'],
+    dn: ['Ishsizlik oshadi', 'Investorlar ehtiyotkor boʻladi, kreditlar qisqaradi', 'Manfiy oʻsish — retsessiya: byudjet va banklarga bosim'],
+    aff: ['ishsizlik', 'inflyatsiya', 'jonboshi', 'qarz'], norm: 'Rivojlangan mamlakatlarda 1–3%, rivojlanayotganlarda 4–7% yaxshi natija hisoblanadi.',
+    ex: 'Doʻkoningiz bu yil 10% koʻp pul topdi, lekin narxlar 8% oshgan boʻlsa — real oʻsishingiz bor-yoʻgʻi taxminan 2%.',
+    q: [['Markaziy bank stavkani keskin oshirdi. Qisqa muddatda oʻsish…', 1, 'Qimmat kredit isteʼmol va investitsiyani sekinlashtiradi.'], ['Iqtisodiy oʻsish tezlashdi. Ishsizlik odatda…', 1, 'Oukun qonuni: tez oʻsish — koʻproq ish oʻrni, kamroq ishsizlik.'], ['Yangi texnologiyalar mehnat unumdorligini oshirdi. Uzoq muddatli oʻsish…', 0, 'Unumdorlik — uzoq muddatli oʻsishning asosiy manbai.']] },
+  { id: 'jonboshi', g: 'makro', n: 'Aholi jon boshiga YaIM', sh: 'Bir kishiga oʻrtacha toʻgʻri keladigan YaIM — turmush darajasi oʻlchovi.',
+    def: 'YaIMning aholi soniga boʻlingani — bir kishiga oʻrtacha qancha mahsulot toʻgʻri kelishi. Mamlakatlar turmush darajasini solishtirishning asosiy oʻlchovi.',
+    ms: '<b>Jon boshiga YaIM = YaIM ÷ aholi soni</b>, dollarda.',
+    uz: () => `XVF baholashicha, 2025-yilda Oʻzbekistonda jon boshiga YaIM $${fmt(cv(UZ(), 'pc'), 0)}, aholi ${IND.pop.f(cv(UZ(), 'pop'))}.`,
+    up: ['Oʻrtacha daromad va xarid qobiliyati oshadi', 'Taʼlim, sogʻliq va infratuzilmaga koʻproq mablagʻ ajratish mumkin', 'Mamlakat yuqoriroq daromad guruhiga oʻtishi mumkin'],
+    dn: ['Turmush darajasi pasayadi', 'Mehnat migratsiyasi kuchayishi mumkin', 'Aholi YaIMdan tez oʻssa, jon boshiga YaIM kamayishi mumkin'],
+    aff: ['yaim', 'osish'], norm: 'Jahon banki mamlakatlarni past, oʻrtadan past, oʻrtadan yuqori va yuqori daromadli guruhlarga ajratadi.',
+    ex: 'Bir xil pirogni 4 kishi yoki 8 kishi boʻlishsa, har biriga tushadigan boʻlak har xil boʻladi.',
+    q: [['YaIM 5% oshdi, aholi 2% oshdi. Jon boshiga YaIM…', 0, 'YaIM aholidan tez oʻsdi — bir kishiga koʻproq toʻgʻri keladi.'], ['YaIM oʻzgarmadi, aholi oshdi. Jon boshiga YaIM…', 1, 'Bir xil “pirog” koʻproq kishiga boʻlinadi.'], ['Ikki mamlakat YaIMi teng, birida aholi ikki baravar koʻp. Unda jon boshiga YaIM…', ['Ikki baravar kam', 'Ikki baravar koʻp', 'Teng'], 0, 'YaIM teng, aholi ikki baravar — har bir kishiga yarmi toʻgʻri keladi.']] },
+  { id: 'inflyatsiya', g: 'makro', n: 'Inflyatsiya', sh: 'Narxlarning umumiy oshishi — pul qadrining pasayishi.',
+    def: 'Umumiy narx darajasining barqaror oshib borishi. Inflyatsiya boʻlsa, xuddi shu pulga avvalgidan kamroq narsa sotib olasiz.',
+    ms: '<b>Isteʼmol narxlari indeksi</b> orqali: oddiy oila xarid qiladigan tovar va xizmatlar savati narxining yillik oʻzgarishi, %.',
+    uz: () => `XVF maʼlumotlariga koʻra, Oʻzbekistonda oʻrtacha yillik inflyatsiya 2024-yilda ${pct(cv(UZ(), 'inf', 0))}, 2025-yilda ${pct(cv(UZ(), 'inf'))}. Markaziy bankning maqsadi — 5%.`,
+    up: ['Pulning qadri tushadi, jamgʻarmalar “eriydi”', 'Markaziy bank stavkani oshiradi — kredit qimmatlashadi', 'Qatʼiy daromadli odamlar (pensioner, stipendiyadagi talaba) qiynaladi', 'Milliy valyuta zaiflashishi mumkin'],
+    dn: ['Narxlar barqarorlashadi, rejalashtirish osonlashadi', 'Stavkani pasaytirishga imkon tugʻiladi', 'Juda past yoki manfiy boʻlsa (deflyatsiya), odamlar xaridni kechiktiradi va iqtisodiyot sekinlashadi'],
+    aff: ['stavka', 'kurs', 'pulmassa', 'ishsizlik'], norm: 'Koʻplab markaziy banklar 2–5% atrofida maqsad qoʻyadi; Oʻzbekiston Markaziy banki maqsadi — 5%.',
+    ex: 'Oʻtgan yili 10 000 soʻmga 5 ta non olgan boʻlsangiz, bu yil faqat 4 ta olsangiz — bu inflyatsiya.',
+    q: [['Hukumat byudjet xarajatini pul chop etib qopladi. Inflyatsiya…', 0, 'Tovarlar soni oʻzgarmay, pul koʻpaysa — narxlar oshadi.'], ['Asosiy stavka oshirildi. Bir-ikki yilda inflyatsiya…', 1, 'Qimmat kredit talabni sekinlashtiradi va narxlar oshishini pasaytiradi.'], ['Neft va gaz jahon narxi oshdi. Inflyatsiya…', 0, 'Energiya qimmatlasa, deyarli barcha mahsulotlar tannarxi oshadi.']] },
+  { id: 'ishsizlik', g: 'makro', n: 'Ishsizlik darajasi', sh: 'Ish qidirayotgan, lekin topa olmayotganlar ulushi.',
+    def: 'Ishlashni xohlaydigan va faol ish qidirayotgan, lekin ish topa olmayotganlarning ishchi kuchidagi ulushi. Talabalar, pensionerlar va ish qidirmayotganlar hisobga kirmaydi.',
+    ms: '<b>Ishsizlik darajasi = ishsizlar ÷ ishchi kuchi × 100%</b>. Ishchi kuchi = ishlayotganlar + ishsizlar.',
+    uz: () => `XVF maʼlumotlariga koʻra, Oʻzbekistonda ishsizlik 2025-yilda ${pct(cv(UZ(), 'u'))} (2024-yilda ${pct(cv(UZ(), 'u', 0))}).`,
+    up: ['Oilalar daromadi va isteʼmol kamayadi', 'Davlat ijtimoiy toʻlovlarga koʻproq sarflaydi', 'Uzoq ishsizlik koʻnikmalarni yoʻqotadi, ijtimoiy keskinlik oshadi'],
+    dn: ['Daromad va isteʼmol oshadi', 'Ish beruvchilar xodim topishda qiynaladi — ish haqi oshadi', 'Juda past boʻlsa, ish haqi va narxlar tez oshib, inflyatsiyaga bosim boʻladi'],
+    aff: ['osish', 'inflyatsiya', 'byudjet'], norm: 'Har doim biroz “tabiiy” ishsizlik boʻladi (odamlar ish almashtiradi); koʻp mamlakatlarda u 4–6% atrofida.',
+    ex: 'Ish qidirayotgan 30 kishidan 3 tasi ish topa olmasa — bu guruhda ishsizlik 10%.',
+    q: [['Iqtisodiyot retsessiyaga tushdi. Ishsizlik…', 0, 'Korxonalar ishlab chiqarishni va xodimlarni qisqartiradi.'], ['Oʻqishni tugatgan talaba faol ish qidirmoqda, lekin hali topmadi. U…', ['Ishsiz hisoblanadi', 'Ishchi kuchiga kirmaydi', 'Band hisoblanadi'], 0, 'Faol ish qidirgani uchun u ishsiz hisoblanadi.'], ['Iqtisodiy oʻsish tezlashdi. Ishsizlik…', 1, 'Tez oʻsish yangi ish oʻrinlari yaratadi.']] },
+  { id: 'stavka', g: 'pul', n: 'Asosiy (foiz) stavka', sh: 'Markaziy bankning foizi — barcha kredit va depozit foizlarining “langari”.',
+    def: 'Markaziy bank tijorat banklariga qarz berish va ulardan depozit olishda moʻljal qiladigan stavka. U orqali mamlakatdagi kredit va depozit foizlari, demak isteʼmol, investitsiya va inflyatsiya boshqariladi.',
+    ms: 'Yillik foizda. <b>Real stavka = nominal stavka − inflyatsiya</b>.',
+    uz: () => 'Oʻzbekiston Markaziy banki 2026-yil 16-dekabrda asosiy stavkani yillik 14% darajasida saqlab qoldi; inflyatsiya maqsadi — 5%.',
+    up: ['Kredit va ipoteka qimmatlashadi', 'Odamlar koʻproq jamgʻaradi, kamroq sarflaydi — inflyatsiya pasayadi', 'Milliy valyuta mustahkamlanadi', 'Oʻsish sekinlashadi, ishsizlik biroz oshishi mumkin'],
+    dn: ['Kredit arzonlashadi, biznes va isteʼmol jonlanadi', 'Oʻsish tezlashadi', 'Inflyatsiya oshishi va valyuta zaiflashishi mumkin'],
+    aff: ['inflyatsiya', 'osish', 'kurs', 'qarz'], norm: 'Real stavka biroz musbat boʻlsa, siyosat taxminan “neytral” hisoblanadi; inflyatsiya yuqori boʻlsa, stavka undan sezilarli yuqori turadi.',
+    ex: 'Bank sizga 24% bilan kredit bersa va inflyatsiya 9% boʻlsa, real toʻlovingiz taxminan 15%.',
+    q: [['Asosiy stavka oshirildi. Uy olish uchun kredit…', ['Qimmatlashadi', 'Arzonlashadi', 'Oʻzgarmaydi'], 0, 'Banklar ham kredit foizini oshiradi.'], ['Asosiy stavka pasaytirildi. Milliy valyuta odatda…', ['Zaiflashishi mumkin', 'Mustahkamlanadi', 'Oʻzgarmaydi'], 0, 'Past foizda milliy valyutada jamgʻarish kam foyda beradi.'], ['Inflyatsiya 12%, asosiy stavka 10%. Real stavka…', ['Manfiy (−2%)', 'Musbat (+2%)', 'Nol'], 0, '10 − 12 = −2%: siyosat aslida yumshoq.']] },
+  { id: 'pulmassa', g: 'pul', n: 'Pul massasi', sh: 'Iqtisodiyotdagi naqd pul va bank hisoblaridagi mablagʻlar.',
+    def: 'Iqtisodiyotdagi naqd pul va bank hisoblaridagi mablagʻlar yigʻindisi. U tez oʻssa, talab oshadi; ishlab chiqarishdan oʻzib ketsa — narxlar koʻtariladi.',
+    ms: 'M0 (naqd pul), M2 (naqd pul + depozitlar) kabi agregatlar; yillik oʻsish, %. Taxminan: <b>inflyatsiya ≈ pul massasi oʻsishi − real oʻsish</b>.',
+    up: ['Qisqa muddatda talab va oʻsish jonlanadi', 'Ishlab chiqarishdan tez oʻssa — inflyatsiya oshadi', 'Milliy valyuta qadrsizlanishi mumkin'],
+    dn: ['Inflyatsiya pasayadi', 'Kredit qisqaradi, oʻsish sekinlashadi', 'Haddan tashqari qisqarsa — deflyatsiya xavfi'],
+    aff: ['inflyatsiya', 'stavka', 'kurs'], norm: 'Pul massasi taxminan real oʻsish + maqsadli inflyatsiya surʼatida oʻssa, narxlar barqaror qoladi.',
+    ex: 'Bozorda olma soni oʻzgarmay, hammaning choʻntagida pul ikki baravar koʻpaysa — olma narxi oshadi.',
+    q: [['Pul massasi 20%, real ishlab chiqarish 5% oshdi. Narxlar taxminan…', ['15% atrofida oshadi', '5% kamayadi', 'Oʻzgarmaydi'], 0, '20 − 5 ≈ 15% inflyatsiya.'], ['Markaziy bank majburiy zaxira normasini oshirdi. Banklar beradigan kredit…', 1, 'Banklar koʻproq pulni markaziy bankda ushlab turishi kerak.'], ['Pul massasi keskin qisqardi. Inflyatsiya…', 1, 'Kam pul — kam talab — narxlar sekinroq oshadi.']] },
+  { id: 'kurs', g: 'pul', n: 'Valyuta kursi', sh: 'Bir dollar (yoki boshqa valyuta) necha soʻm turishi.', upL: 'Soʻm qadrsizlansa (dollar qimmatlashsa)', dnL: 'Soʻm mustahkamlansa',
+    def: 'Milliy valyutaning boshqa valyutaga nisbatan narxi. Devalvatsiya — milliy valyuta qadrining pasayishi: bir dollar uchun koʻproq soʻm berish kerak boʻladi.',
+    ms: 'Bir birlik xorijiy valyuta uchun milliy valyuta miqdori. <b>Qadrsizlanish % = (yangi kurs − eski kurs) ÷ eski kurs × 100</b> (dollar qimmatlashishi).',
+    uz: () => 'Oʻzbekistonda 2017-yil sentabrdan valyuta konvertatsiyasi erkin; kurs bozorda shakllanadi.',
+    up: ['Import tovarlari qimmatlashadi — inflyatsiya oshadi', 'Eksportchilar foyda koʻradi: mahsulotlari xorijda arzonlashadi', 'Valyutadagi qarzlarni toʻlash ogʻirlashadi', 'Chet eldan keladigan pul oʻtkazmalarining soʻmdagi qiymati oshadi'],
+    dn: ['Import arzonlashadi, inflyatsiya pasayadi', 'Eksport raqobatbardoshligi pasayadi', 'Chet elga sayohat va xorijiy tovarlar arzonlashadi'],
+    aff: ['inflyatsiya', 'joriy', 'zaxira', 'qarz'], norm: 'Keskin sakrashlarsiz, bozor sharoitiga mos asta-sekin oʻzgarish maqbul hisoblanadi.',
+    ex: '1 dollar 12 000 soʻmdan 13 200 soʻmga chiqsa, dollar 10% qimmatlagan, soʻm esa dollarga nisbatan taxminan 9% qadrsizlangan boʻladi.',
+    q: [['Soʻm qadrsizlandi. Import qilingan telefon narxi (soʻmda)…', 0, 'Telefon dollarda sotib olinadi — soʻmda qimmatroq boʻladi.'], ['Soʻm qadrsizlandi. Toʻqimachilik eksportchisining soʻmdagi daromadi…', 0, 'Har bir topilgan dollar endi koʻproq soʻmga teng.'], ['Markaziy bank stavkani oshirdi. Soʻm kursi odatda…', ['Mustahkamlanadi', 'Qadrsizlanadi', 'Oʻzgarmaydi'], 0, 'Yuqori foiz soʻmda jamgʻarishni jozibador qiladi.']] },
+  { id: 'zaxira', g: 'pul', n: 'Valyuta zaxiralari', sh: 'Markaziy bankdagi xorijiy valyuta va oltin — “xavfsizlik yostigʻi”.',
+    def: 'Markaziy bank ixtiyoridagi xorijiy valyuta va oltin. Ular importni toʻlash, tashqi qarzni qaytarish va keskin kurs tebranishlarini yumshatish uchun ishlatiladi.',
+    ms: 'Dollarda yoki <b>necha oylik import</b>ni qoplashi bilan: zaxira ÷ oylik import.',
+    up: ['Mamlakatga ishonch oshadi, kurs barqarorroq', 'Inqirozda importni moliyalash imkoni bor', 'Haddan tashqari katta zaxira — boshqa maqsadga ishlatilmayotgan mablagʻ'],
+    dn: ['Valyuta inqirozi xavfi oshadi', 'Kursni himoya qilish imkoniyati kamayadi', 'Tugasa — import va qarz toʻlovlari toʻxtashi (defolt) mumkin'],
+    aff: ['kurs', 'joriy'], norm: 'Kamida 3 oylik import qiymatiga teng zaxira koʻpincha xavfsiz minimum sifatida qabul qilinadi.',
+    ex: 'Oylik xarajatingiz 5 mln soʻm, jamgʻarmangiz 15 mln boʻlsa — sizda “3 oylik zaxira” bor.',
+    q: [['Markaziy bank kursni ushlab turish uchun dollar sotdi. Zaxiralar…', 1, 'Sotilgan dollar zaxiradan chiqadi.'], ['Jahonda oltin narxi oshdi (zaxirada oltin koʻp). Zaxiralar qiymati…', 0, 'Oltinning dollardagi qiymati oshadi.'], ['Zaxira 2 oylik importga yetadi. Bu…', ['Xavfli darajada past', 'Juda koʻp', 'Meʼyorda'], 0, 'Odatda kamida 3 oylik zaxira tavsiya etiladi.']] },
+  { id: 'soliq', g: 'davlat', n: 'Soliq stavkasi', sh: 'Daromad, foyda yoki xariddan davlatga toʻlanadigan ulush.',
+    def: 'Daromad, foyda yoki xarid qiymatidan davlat byudjetiga toʻlanadigan ulush. Asosiy turlari: jismoniy shaxslar daromad soligʻi, foyda soligʻi va QQS.',
+    ms: 'Foizda. <b>Soliq = soliq bazasi × stavka</b>.',
+    uz: () => `Oʻzbekistonda foyda soligʻining asosiy stavkasi ${pct(UZ().tax, 0)} (Tax Foundation, 2026), jismoniy shaxslar daromad soligʻi 12%.`,
+    up: ['Byudjet daromadi odatda oshadi (juda yuqori stavkada esa kamayishi mumkin — Laffer egri chizigʻi)', 'Odamlar va biznes qoʻlida kamroq pul qoladi — isteʼmol va investitsiya pasayadi', 'Norasmiy (“kulrang”) iqtisodiyot kengayishi mumkin'],
+    dn: ['Biznes va investitsiyaga ragʻbat oshadi', 'Byudjet daromadi kamayib, taqchillik oshishi mumkin', 'Iqtisodiyot “soyadan” chiqishi mumkin'],
+    aff: ['byudjet', 'osish', 'qarz'], norm: 'Yagona meʼyor yoʻq; muhimi — tizim oddiy, barqaror va adolatli boʻlishi.',
+    ex: 'Oyligingiz 5 mln soʻm, daromad soligʻi 12% — davlatga 600 ming soʻm, qoʻlingizga 4,4 mln soʻm.',
+    q: [['Foyda soligʻi kamaytirildi. Investitsiyalar odatda…', 0, 'Biznesda koʻproq foyda qoladi — kengayishga ragʻbat.'], ['QQS oshirildi. Doʻkondagi narxlar…', 0, 'QQS narx ichiga qoʻshiladi.'], ['Soliq stavkasi 90% qilindi. Soliq tushumi…', ['Kamayishi mumkin — odamlar ishlamaydi yoki daromadini yashiradi', 'Albatta 9 baravar oshadi', 'Oʻzgarmaydi'], 0, 'Bu Laffer egri chizigʻining mohiyati.']] },
+  { id: 'byudjet', g: 'davlat', n: 'Byudjet balansi', sh: 'Davlat daromadi va xarajati farqi: taqchillik yoki profitsit.', upL: 'Taqchillik oshsa', dnL: 'Taqchillik kamaysa',
+    def: 'Davlat daromadlari va xarajatlari oʻrtasidagi farq. Xarajat koʻp boʻlsa — taqchillik (defitsit), daromad koʻp boʻlsa — profitsit. Taqchillik qarz bilan qoplanadi.',
+    ms: '<b>Balans = daromadlar − xarajatlar</b>, odatda YaIMga nisbatan %. Manfiy son — taqchillik.',
+    uz: () => `XVF maʼlumotlariga koʻra, Oʻzbekistonda byudjet balansi 2025-yilda ${sgnp(cv(UZ(), 'bal'))} YaIM.`,
+    up: ['Davlat koʻproq qarz oladi — qarz oshadi', 'Qisqa muddatda talab va oʻsishni qoʻllaydi', 'Doimiy katta taqchillik foizlarni va inflyatsiyani oshirishi mumkin'],
+    dn: ['Qarz barqarorlashadi, ishonch oshadi', 'Xarajat qisqarishi qisqa muddatda oʻsishni sekinlashtiradi', 'Kelajakdagi inqirozlar uchun “zaxira” paydo boʻladi'],
+    aff: ['qarz', 'soliq', 'osish', 'inflyatsiya'], norm: 'Koʻp mamlakatlar taqchillikni YaIMning 3% idan oshirmaslikka harakat qiladi.',
+    ex: 'Oyiga 8 mln topib, 9 mln sarflasangiz — 1 mln “taqchillik”, uni qarz bilan yopasiz.',
+    q: [['Hukumat soliqlarni kamaytirdi, xarajatni oʻzgartirmadi. Taqchillik…', 0, 'Daromad kamaydi, xarajat oʻsha-oʻsha.'], ['Retsessiya: soliq tushumi kamaydi, nafaqalar oshdi. Taqchillik…', 0, 'Bu avtomatik stabilizatorlarning taʼsiri.'], ['Taqchillik yillar davomida katta boʻlsa, davlat qarzi…', 0, 'Har yilgi taqchillik qarzga qoʻshiladi.']] },
+  { id: 'qarz', g: 'davlat', n: 'Davlat qarzi', sh: 'Hukumatning ichki va tashqi kreditorlar oldidagi umumiy qarzi.',
+    def: 'Hukumatning ichki va tashqi kreditorlar oldidagi umumiy qarzi. Muhimi — summaning oʻzi emas, uning iqtisodiyot hajmiga (YaIMga) nisbati.',
+    ms: '<b>Qarz / YaIM × 100%</b>. Qarz nisbati oʻsish foizdan tez boʻlsa va taqchillik kichik boʻlsa, oʻz-oʻzidan kamayadi.',
+    uz: () => `XVF maʼlumotlariga koʻra, Oʻzbekiston davlat qarzi 2025-yilda YaIMning ${pct(cv(UZ(), 'debt'))} ini tashkil etdi.`,
+    up: ['Foiz toʻlovlariga byudjetdan koʻproq pul ketadi', 'Investorlar xavotirlanadi — qarz olish qimmatlashadi', 'Haddan oshsa — qarz inqirozi yoki defolt xavfi'],
+    dn: ['Foiz xarajatlari kamayadi', 'Inqirozda qarz olish imkoniyati saqlanadi', 'Kredit reytingi yaxshilanadi'],
+    aff: ['byudjet', 'stavka', 'kurs'], norm: 'Rivojlanayotgan mamlakatlar uchun YaIMning 50–60% idan past darajasi odatda xavfsizroq hisoblanadi.',
+    ex: 'Oilaning yillik daromadi 100 mln, qarzi 30 mln boʻlsa — qarz “daromadning 30%”.',
+    q: [['Iqtisodiyot tez oʻsdi, qarz summasi oʻzgarmadi. Qarzning YaIMga nisbati…', 1, 'Maxraj (YaIM) oʻsdi — nisbat kichraydi.'], ['Soʻm qadrsizlandi, qarzning yarmi dollarda. Qarz (soʻmda hisoblaganda)…', 0, 'Dollar qarzni toʻlash uchun koʻproq soʻm kerak.'], ['Foiz stavkalari oshdi. Qarzga xizmat koʻrsatish xarajati…', 0, 'Yangi va qayta olinadigan qarzlar qimmatroq.']] },
+  { id: 'joriy', g: 'tashqi', n: 'Joriy hisob balansi', sh: 'Mamlakatning tashqi dunyo bilan tovar, xizmat va oʻtkazmalar hisobi.', upL: 'Taqchillik oshsa', dnL: 'Profitsit oshsa',
+    def: 'Mamlakatning tashqi dunyo bilan tovar, xizmat, daromad va pul oʻtkazmalari boʻyicha hisob-kitobi. Manfiy boʻlsa, mamlakat chetdan topganidan koʻproq toʻlamoqda.',
+    ms: '<b>Joriy hisob ≈ eksport − import + sof daromadlar + pul oʻtkazmalari</b>, YaIMga nisbatan %.',
+    uz: () => `XVF maʼlumotlariga koʻra, Oʻzbekistonda joriy hisob 2025-yilda ${sgnp(cv(UZ(), 'ca'))} YaIM.`,
+    up: ['Mamlakat chetdan qarz yoki investitsiya jalb qilishi kerak', 'Milliy valyutaga bosim — qadrsizlanish xavfi', 'Agar uskuna va texnologiya importi tufayli boʻlsa — kelajakdagi oʻsishga xizmat qiladi'],
+    dn: ['Valyuta zaxiralari koʻpayadi', 'Milliy valyuta mustahkamlanadi', 'Juda katta profitsit ichki talab zaifligini bildirishi mumkin'],
+    aff: ['kurs', 'zaxira', 'otkazma', 'boj'], norm: 'Taqchillik YaIMning bir necha foizi atrofida boʻlsa va investitsiya bilan moliyalansa, odatda xavfli hisoblanmaydi.',
+    ex: 'Oila tashqaridan 10 mln topib, tashqariga 12 mln toʻlasa — “joriy hisob” −2 mln.',
+    q: [['Import tez oshdi, eksport oʻzgarmadi. Joriy hisob…', ['Yomonlashadi', 'Yaxshilanadi', 'Oʻzgarmaydi'], 0, 'Chetga toʻlov koʻpaydi.'], ['Chet eldan pul oʻtkazmalari koʻpaydi. Joriy hisob…', ['Yaxshilanadi', 'Yomonlashadi', 'Oʻzgarmaydi'], 0, 'Oʻtkazmalar joriy hisobga kiradi.'], ['Soʻm qadrsizlandi (eksport arzonlashdi). Vaqt oʻtib joriy hisob odatda…', ['Yaxshilanadi', 'Yomonlashadi', 'Oʻzgarmaydi'], 0, 'Eksport oshadi, import qimmatlashib kamayadi.']] },
+  { id: 'boj', g: 'tashqi', n: 'Import boji (tarif)', sh: 'Chetdan olib kelinadigan tovarlarga soliq.',
+    def: 'Chetdan olib kelinadigan tovarlarga solinadigan soliq. U mahalliy ishlab chiqaruvchini himoya qiladi, lekin xaridorlar uchun narxni oshiradi.',
+    ms: 'Tovar qiymatiga nisbatan %. <b>Ichki narx ≈ import narxi × (1 + boj)</b>.',
+    up: ['Import tovarlari qimmatlashadi', 'Mahalliy ishlab chiqaruvchilar himoyalanadi', 'Hamkor davlatlar javob bojlari qoʻyishi mumkin', 'Raqobat kamayib, sifat pasayishi mumkin'],
+    dn: ['Isteʼmolchilar uchun narxlar pasayadi', 'Raqobat kuchayadi — mahalliy korxonalar samaraliroq boʻlishga majbur', 'Byudjetga boj tushumi kamayishi mumkin'],
+    aff: ['inflyatsiya', 'joriy', 'byudjet'], norm: 'Past va barqaror bojlar savdoni rivojlantiradi; yuqori bojlar qisqa muddatli himoya beradi, uzoq muddatda samaradorlikni pasaytiradi.',
+    ex: 'Chetdan keltirilgan 100 dollarlik poyabzalga 20% boj — chegarada narxi 120 dollar boʻladi.',
+    q: [['Avtomobil importiga boj oshirildi. Import avtomobil narxi…', 0, 'Boj narxga qoʻshiladi.'], ['Boj oshirildi. Mahalliy avtozavod sotuvlari…', 0, 'Raqobatchi import qimmatlashdi.'], ['Bojlar kamaytirildi. Doʻkonlardagi import tovarlar tanlovi…', 0, 'Import arzonlashib, koʻpayadi.']] },
+  { id: 'otkazma', g: 'tashqi', n: 'Pul oʻtkazmalari', sh: 'Chet elda ishlayotganlarning oilasiga yuboradigan pullari.',
+    def: 'Chet elda ishlayotgan fuqarolarning oilalariga yuboradigan pullari. Markaziy Osiyo uchun bu muhim valyuta manbai va koʻplab oilalarning daromadi.',
+    ms: 'Dollarda yoki <b>YaIMga nisbatan %</b>. Joriy hisobning bir qismi.',
+    up: ['Oilalar isteʼmoli va uy qurilishi oshadi', 'Valyuta oqimi koʻpayadi — soʻm mustahkamlanadi', 'Joriy hisob yaxshilanadi'],
+    dn: ['Isteʼmol va oʻsish sekinlashadi', 'Soʻmga bosim — qadrsizlanish xavfi', 'Kambagʻallik oshishi mumkin'],
+    aff: ['joriy', 'kurs', 'osish'], norm: 'Oʻtkazmalarga kuchli tayanish iqtisodiyotni migrantlar ishlaydigan mamlakatdagi vaziyatga bogʻliq qilib qoʻyadi.',
+    ex: 'Chet elda ishlaydigan aka oyiga 500 dollar yuborsa — bu oila xarajatlari va soʻm kursiga taʼsir qiladi.',
+    q: [['Migrantlar ishlaydigan mamlakatda retsessiya boshlandi. Oʻtkazmalar…', 1, 'Ish va daromad kamayadi — yuboriladigan pul ham.'], ['Oʻtkazmalar oshdi. Soʻm kursi…', ['Mustahkamlanishi mumkin', 'Qadrsizlanadi', 'Oʻzgarmaydi'], 0, 'Valyuta taklifi koʻpayadi.'], ['Oʻtkazmalar kamaydi. Ichki isteʼmol…', 1, 'Oilalar daromadi kamayadi.']] },
+  { id: 'marja', g: 'biznes', n: 'Rentabellik (marja)', sh: 'Daromadning qancha qismi foyda boʻlib qolishi.',
+    def: 'Daromadning qancha qismi barcha xarajatlardan keyin foyda sifatida qolishini koʻrsatadi. Biznesning “sogʻligʻi” va zarbaga chidamliligi oʻlchovi.',
+    ms: '<b>Marja = foyda ÷ daromad × 100%</b>.',
+    up: ['Biznes barqarorroq, inqirozga chidamliroq', 'Investitsiya va kengayish uchun koʻproq pul', 'Juda yuqori marja raqobatchilarni jalb qiladi'],
+    dn: ['Kichik zarba ham zarar keltirishi mumkin', 'Kredit olish qiyinlashadi', 'Narx yoki xarajatlarni qayta koʻrib chiqish kerak'],
+    aff: ['zararsiz', 'elastik', 'soliq'], norm: 'Sohaga bogʻliq: savdoda bir necha foiz, dasturiy taʼminotda 20% va undan yuqori boʻlishi mumkin.',
+    ex: 'Kofeni 20 000 soʻmga sotib, unga jami 15 000 soʻm sarflasangiz — marja 25%.',
+    q: [['Xomashyo qimmatladi, narx oʻzgarmadi. Marja…', 1, 'Xarajat oshdi, daromad oʻsha-oʻsha.'], ['Ijara arzonlashdi. Marja…', 0, 'Xarajat kamaydi.'], ['Narx 10% oshdi, sotuv hajmi oʻzgarmadi. Marja…', 0, 'Daromad oshdi, xarajat oʻzgarmadi.']] },
+  { id: 'zararsiz', g: 'biznes', n: 'Zararsizlik nuqtasi', sh: 'Daromad barcha xarajatlarni qoplaydigan sotuv hajmi.', upL: 'Zararsizlik nuqtasi oshsa', dnL: 'Zararsizlik nuqtasi kamaysa',
+    def: 'Daromad barcha xarajatlarni aniq qoplaydigan sotuv hajmi: undan kam sotsangiz — zarar, koʻp sotsangiz — foyda.',
+    ms: '<b>Zararsizlik nuqtasi = doimiy xarajat ÷ (narx − oʻzgaruvchan xarajat)</b>, birlikda.',
+    up: ['Foydaga chiqish uchun koʻproq sotish kerak', 'Biznes xavfliroq boʻladi', 'Odatda doimiy xarajat oshgani yoki marja kamaygani belgisi'],
+    dn: ['Tezroq foydaga chiqasiz', 'Talab kamaysa ham zarar koʻrmaslik ehtimoli oshadi', 'Biznes moslashuvchanroq'],
+    aff: ['marja', 'elastik'], norm: 'Rejadagi sotuv zararsizlik nuqtasidan sezilarli yuqori boʻlsa, biznesda “xavfsizlik zaxirasi” bor.',
+    ex: 'Doimiy xarajat oyiga 10 mln soʻm, har bir chashka kofe 5 000 soʻm qoplama qoldirsa — oyiga 2 000 chashka sotish kerak.',
+    q: [['Ijara oshdi. Zararsizlik nuqtasi…', 0, 'Doimiy xarajat (surat) oshdi.'], ['Narx oshdi, xarajatlar oʻzgarmadi. Zararsizlik nuqtasi…', 1, 'Har bir birlik koʻproq qoplaydi.'], ['Oʻzgaruvchan xarajat narxga teng boʻlib qoldi. Zararsizlik nuqtasi…', ['Yoʻqoladi — foydaga chiqib boʻlmaydi', 'Nolga tushadi', 'Oʻzgarmaydi'], 0, 'Har bir birlik hech narsa qoplamaydi.']] },
+  { id: 'elastik', g: 'biznes', n: 'Talab elastikligi', sh: 'Narx oʻzgarsa, xaridorlar qanchalik kam yoki koʻp sotib olishi.', upL: 'Elastiklik yuqori boʻlsa', dnL: 'Elastiklik past boʻlsa',
+    def: 'Narx oʻzgarganda talab qilinadigan miqdor qanchalik oʻzgarishini koʻrsatadi. Narxga sezgir talab — elastik, sezgir boʻlmagan — noelastik.',
+    ms: '<b>|ε| = miqdor oʻzgarishi % ÷ narx oʻzgarishi %</b>. |ε| > 1 — elastik, |ε| < 1 — noelastik.',
+    up: ['Narxni oshirish xaridorlarni yoʻqotadi', 'Aksiya va chegirmalar daromadni oshiradi', 'Odatda oʻrinbosari koʻp tovarlar'],
+    dn: ['Narxni oshirish daromadni oshiradi', 'Soliq va narx oshishi koʻproq xaridorga tushadi', 'Odatda zarur tovarlar: dori, non, elektr'],
+    aff: ['marja', 'zararsiz', 'soliq'], norm: 'Yagona meʼyor yoʻq — har bir biznes oʻz mahsuloti elastikligini bilishi kerak.',
+    ex: 'Avtobus chiptasi 10% qimmatlasa, koʻpchilik baribir yuradi (noelastik); bitta brend shokoladi qimmatlasa — boshqasini olasiz (elastik).',
+    q: [['Benzin narxi 10% oshdi, sotuv 2% kamaydi. Talab…', ['Noelastik', 'Elastik', 'Mutlaq elastik'], 0, '|ε| = 2 ÷ 10 = 0,2 < 1.'], ['Talab elastik. Narxni tushirsangiz, umumiy daromad…', 0, 'Miqdor narxdan koʻproq oshadi.'], ['Mahsulotning oʻrinbosarlari koʻpaydi. Elastiklik…', 0, 'Xaridor osonroq boshqa tovarga oʻtadi.']] }
+];
+const TBY = {}; TERMS.forEach(t => (TBY[t.id] = t));
+const termBtn = id => TBY[id] ? `<button class="tq" data-term="${id}" aria-label="${esc(TBY[id].n)} — izoh" title="Izoh">?</button>` : '';
+/* ---------- 2-bosqich: hisoblash masalalari ---------- */
+const ri = (a, b) => Math.round(rnd(a, b));
+const CALC = {
+  yaim: () => { const C = ri(50, 90), I = ri(15, 35), G = ri(15, 30), X = ri(20, 40), M = ri(25, 50); return { q: `Isteʼmol ${C}, investitsiya ${I}, davlat xaridlari ${G}, eksport ${X}, import ${M} (mlrd $). YaIM necha mlrd $?`, a: C + I + G + X - M, u: 'mlrd $', e: `${C} + ${I} + ${G} + (${X} − ${M}) = ${C + I + G + X - M}` }; },
+  osish: () => { const n = ri(9, 20), p = ri(3, n - 1); return { q: `Nominal YaIM ${n}% oshdi, inflyatsiya ${p}%. Real oʻsish taxminan necha foiz?`, a: n - p, u: '%', e: `${n} − ${p} = ${n - p}%` }; },
+  jonboshi: () => { const g = ri(80, 300), p = ri(10, 60); return { q: `YaIM ${g} mlrd $, aholi ${p} mln. Jon boshiga YaIM necha dollar?`, a: Math.round(g * 1000 / p), u: '$', tol: 0.01, e: `${g} 000 000 000 ÷ ${p} 000 000 ≈ ${fmt(g * 1000 / p, 0)} $` }; },
+  inflyatsiya: () => { const a = ri(100, 200) * 100, b = Math.round(a * (1 + ri(3, 25) / 100) / 100) * 100; return { q: `Isteʼmol savati oʻtgan yili ${fmt(a, 0)} soʻm, bu yil ${fmt(b, 0)} soʻm. Inflyatsiya necha foiz?`, a: (b - a) / a * 100, u: '%', e: `(${fmt(b, 0)} − ${fmt(a, 0)}) ÷ ${fmt(a, 0)} × 100 ≈ ${fmt((b - a) / a * 100, 1)}%` }; },
+  ishsizlik: () => { const L = ri(10, 30), U = ri(4, 30) / 10 * L / 10; const u = Math.round(U * 10) / 10; return { q: `Ishchi kuchi ${L} mln kishi, shundan ${fmt(u, 1)} mln ishsiz. Ishsizlik darajasi necha foiz?`, a: u / L * 100, u: '%', e: `${fmt(u, 1)} ÷ ${L} × 100 ≈ ${fmt(u / L * 100, 1)}%` }; },
+  stavka: () => { const i = ri(8, 20), p = ri(3, 16); return { q: `Asosiy stavka ${i}%, inflyatsiya ${p}%. Real stavka necha foiz?`, a: i - p, u: '%', e: `${i} − ${p} = ${i - p}%` }; },
+  pulmassa: () => { const m = ri(10, 30), g = ri(3, 8); return { q: `Pul massasi ${m}%, real ishlab chiqarish ${g}% oshdi (pul aylanish tezligi oʻzgarmadi). Inflyatsiya taxminan necha foiz?`, a: m - g, u: '%', e: `${m} − ${g} ≈ ${m - g}%` }; },
+  kurs: () => { const a = ri(100, 130) * 100, b = a + ri(5, 30) * 100; return { q: `1 dollar ${fmt(a, 0)} soʻmdan ${fmt(b, 0)} soʻmga chiqdi. Dollar necha foiz qimmatladi?`, a: (b - a) / a * 100, u: '%', e: `(${fmt(b, 0)} − ${fmt(a, 0)}) ÷ ${fmt(a, 0)} × 100 ≈ ${fmt((b - a) / a * 100, 1)}%` }; },
+  zaxira: () => { const r = ri(20, 50), m = ri(2, 6); return { q: `Valyuta zaxiralari ${r} mlrd $, oylik import ${m} mlrd $. Zaxira necha oylik importga yetadi?`, a: r / m, u: 'oy', e: `${r} ÷ ${m} ≈ ${fmt(r / m, 1)} oy` }; },
+  soliq: () => { const w = ri(30, 120) / 10, t = pick([12, 15, 20]); return { q: `Oylik ish haqi ${fmt(w, 1)} mln soʻm, daromad soligʻi ${t}%. Qoʻlga necha mln soʻm tegadi?`, a: w * (1 - t / 100), u: 'mln soʻm', e: `${fmt(w, 1)} × (1 − ${t}%) = ${fmt(w * (1 - t / 100), 2)} mln` }; },
+  byudjet: () => { const r = ri(20, 35), s = ri(22, 40); return { q: `Davlat daromadi YaIMning ${r}%, xarajati ${s}%. Byudjet balansi (YaIMga %, taqchillik manfiy son)?`, a: r - s, u: '%', e: `${r} − ${s} = ${r - s}%` }; },
+  qarz: () => { const d = ri(20, 120), g = ri(80, 300); return { q: `Davlat qarzi ${d} mlrd $, YaIM ${g} mlrd $. Qarz YaIMning necha foizi?`, a: d / g * 100, u: '%', e: `${d} ÷ ${g} × 100 ≈ ${fmt(d / g * 100, 1)}%` }; },
+  joriy: () => { const X = ri(20, 40), M = ri(30, 50), R = ri(5, 15), G = ri(100, 200); const ca = (X - M + R) / G * 100; return { q: `Eksport ${X}, import ${M}, pul oʻtkazmalari ${R} mlrd $, YaIM ${G} mlrd $. Joriy hisob YaIMning necha foizi?`, a: ca, u: '%', e: `(${X} − ${M} + ${R}) ÷ ${G} × 100 ≈ ${fmt(ca, 1)}%` }; },
+  boj: () => { const p = ri(50, 400), t = pick([5, 10, 15, 20, 30]); return { q: `Import tovarining chegaradagi narxi ${p} $, boj ${t}%. Boj bilan narxi necha dollar?`, a: p * (1 + t / 100), u: '$', e: `${p} × (1 + ${t}%) = ${fmt(p * (1 + t / 100), 1)} $` }; },
+  otkazma: () => { const R = ri(5, 20), G = ri(60, 200); return { q: `Pul oʻtkazmalari ${R} mlrd $, YaIM ${G} mlrd $. Oʻtkazmalar YaIMning necha foizi?`, a: R / G * 100, u: '%', e: `${R} ÷ ${G} × 100 ≈ ${fmt(R / G * 100, 1)}%` }; },
+  marja: () => { const p = ri(10, 50) * 1000, c = Math.round(p * rnd(0.5, 0.9) / 100) * 100; return { q: `Mahsulot narxi ${fmt(p, 0)} soʻm, unga jami xarajat ${fmt(c, 0)} soʻm. Marja necha foiz?`, a: (p - c) / p * 100, u: '%', e: `(${fmt(p, 0)} − ${fmt(c, 0)}) ÷ ${fmt(p, 0)} × 100 ≈ ${fmt((p - c) / p * 100, 1)}%` }; },
+  zararsiz: () => { const FC = ri(5, 40) * 1000, P = ri(15, 40), VC = ri(4, P - 5); return { q: `Doimiy xarajat oyiga ${fmt(FC, 0)} $, narx ${P} $, oʻzgaruvchan xarajat ${VC} $. Zararsizlik nuqtasi necha birlik?`, a: FC / (P - VC), u: 'birlik', e: `${fmt(FC, 0)} ÷ (${P} − ${VC}) ≈ ${fmt(FC / (P - VC), 0)}` }; },
+  elastik: () => { const dp = pick([5, 10, 20]), dq = ri(2, 40); return { q: `Narx ${dp}% oshdi, sotuv ${dq}% kamaydi. Elastiklik moduli |ε| qancha?`, a: dq / dp, u: '', e: `${dq} ÷ ${dp} = ${fmt(dq / dp, 2)} — talab ${dq / dp > 1 ? 'elastik' : 'noelastik'}` }; }
+};
+/* ---------- 3-bosqich: boshqaruv oʻyinlari ---------- */
+const PLAY = {
+  yaim: { goal: 'YaIMni 150 mlrd $ ga (±3) yetkazing. Shart: davlat xaridlari 30 mlrd $ dan oshmasin.', lv: [['C', 'Isteʼmol (C)', 0, 120, 1, 60], ['I', 'Investitsiya (I)', 0, 60, 1, 20], ['G', 'Davlat xaridlari (G)', 0, 60, 1, 25], ['NX', 'Sof eksport (X − M)', -30, 30, 1, -5]], f: v => { const y = v.C + v.I + v.G + v.NX; return { val: fmt(y, 0) + ' mlrd $', ok: Math.abs(y - 150) <= 3 && v.G <= 30, p: y / 200, note: v.G > 30 ? 'Davlat xaridlari 30 dan oshib ketdi' : '' }; } },
+  osish: { goal: 'Real oʻsishni 6–7% ga chiqaring. Shart: kapital (investitsiya) oʻsishi 8% dan oshmasin — aks holda qarz yuki ortadi.', lv: [['K', 'Kapital oʻsishi, %', 0, 12, 0.5, 5], ['L', 'Ishchi kuchi oʻsishi, %', 0, 4, 0.1, 1.5], ['A', 'Unumdorlik (texnologiya, taʼlim), %', 0, 4, 0.1, 1]], f: v => { const g = 0.35 * v.K + 0.65 * v.L + v.A; return { val: sgnp(g), ok: g >= 6 && g <= 7 && v.K <= 8, p: g / 12, note: 'Oʻsish ≈ 0,35 × kapital + 0,65 × mehnat + unumdorlik' + (v.K > 8 ? ' · kapital 8% dan oshib ketdi' : '') }; } },
+  jonboshi: { goal: 'Oʻzbekistonda jon boshiga YaIMni 10 yilda ikki baravar oshiring ($3 846 → kamida $7 690), lekin YaIM oʻsishi 9% dan oshmasin.', lv: [['g', 'Yillik real YaIM oʻsishi, %', 0, 12, 0.1, 6], ['n', 'Yillik aholi oʻsishi, %', 0, 3, 0.1, 1.8]], f: v => { const pc = 3846 * Math.pow((1 + v.g / 100) / (1 + v.n / 100), 10); return { val: '$' + fmt(pc, 0), ok: pc >= 7690 && v.g <= 9, p: pc / 12000, note: '10 yildan keyin, narxlar oʻzgarmagan deb hisoblanganda' }; } },
+  inflyatsiya: { goal: 'Hozir stavka 14%. Stavkani shunday tanlangki, 2 yilda inflyatsiya 5,5% dan pastga tushsin, lekin YaIM oʻsishi 5% dan past boʻlmasin.', lv: [['i', 'Asosiy stavka, %', 5, 25, 0.25, 14]], f: v => { const B = simBase(BY.UZB); let S = simStart(B); const P = Object.assign(simDefaultP(B), { auto: false, i: v.i }); for (let k = 0; k < 2; k++) S = simStep(B, S, P, null); return { val: pct(S.pi) + ' · oʻsish ' + sgnp(S.g), ok: S.pi < 5.5 && S.g >= 5, p: S.pi / 15, note: 'Platforma simulyatori modeli, 2027-yil holati' }; } },
+  ishsizlik: { goal: 'Ishsizlikni 2 yilda 4% gacha (3,5–4,0%) tushiring. Oʻsish 9% dan oshsa, iqtisodiyot qizib ketadi.', lv: [['g', 'Yillik real oʻsish, %', 0, 12, 0.1, 6]], f: v => { const u = 4.8 - 0.5 * (v.g - 6.5) * 2 * 0.8; return { val: pct(u), ok: u >= 3.5 && u <= 4 && v.g <= 9, p: u / 8, note: 'Oukun qonuni: potentsialdan (6,5%) har 1 f.p. tez oʻsish ishsizlikni ~0,4 f.p. kamaytiradi' }; } },
+  stavka: { goal: 'Inflyatsiya 8,8%. Real stavkani 3–5% oraligʻiga qoʻying (inflyatsiyani pasaytiruvchi, lekin oʻsishni boʻgʻmaydigan).', lv: [['i', 'Nominal stavka, %', 0, 25, 0.25, 10]], f: v => { const r = v.i - 8.8; return { val: sgnp(r) + ' real', ok: r >= 3 && r <= 5, p: (r + 9) / 25, note: 'Real stavka = nominal − inflyatsiya' }; } },
+  pulmassa: { goal: 'Real oʻsish 6%. Pul massasi oʻsishini shunday tanlangki, inflyatsiya 4–6% boʻlsin.', lv: [['m', 'Pul massasi oʻsishi, %', 0, 40, 0.5, 20]], f: v => { const p = v.m - 6; return { val: pct(p), ok: p >= 4 && p <= 6, p: (p + 6) / 40, note: 'Inflyatsiya ≈ pul massasi oʻsishi − real oʻsish' }; } },
+  kurs: { goal: 'Eksportni kamida +10% oshiring, lekin inflyatsiyaga qoʻshimcha 4 f.p. dan oshmasin.', lv: [['d', 'Soʻmning qadrsizlanishi, %', 0, 50, 1, 5]], f: v => { const ex = 0.5 * v.d, inf = 0.15 * v.d; return { val: `eksport +${fmt(ex, 1)}% · inflyatsiya +${fmt(inf, 1)} f.p.`, ok: ex >= 10 && inf <= 4, p: v.d / 50, note: 'Eksport elastikligi 0,5; narxlarga oʻtish 15%' }; } },
+  zaxira: { goal: 'Zaxira 40 mlrd $, oylik import 3 mlrd $. Kursni qoʻllash uchun oyiga kamida 1 mlrd $ soting, lekin yil oxirida zaxira kamida 6 oylik importga yetsin.', lv: [['s', 'Oylik valyuta sotuvi, mlrd $', 0, 3, 0.05, 0.5]], f: v => { const m = (40 - 12 * v.s) / 3; return { val: fmt(m, 1) + ' oylik import', ok: v.s >= 1 && m >= 6, p: m / 14, note: 'Yil oxiridagi zaxira ÷ oylik import' }; } },
+  soliq: { goal: 'Soliq tushumini maksimumning kamida 90% iga yetkazing, lekin stavka 30% dan oshmasin.', lv: [['t', 'Soliq stavkasi, %', 0, 80, 0.5, 10]], f: v => { const R = v.t * (1 - v.t / 80), mx = 20; return { val: `tushum ${fmt(R / mx * 100, 0)}% (maksimumdan)`, ok: R >= 0.9 * mx && v.t <= 30, p: R / mx, note: 'Laffer egri chizigʻi: juda yuqori stavka tushumni kamaytiradi (bu yerda maksimum 40% da)' }; } },
+  byudjet: { goal: 'Taqchillikni YaIMning 0–3% oraligʻida saqlang. Shart: xarajatlar YaIMning kamida 25% i boʻlsin (taʼlim, sogʻliq).', lv: [['r', 'Daromadlar, % YaIM', 15, 40, 0.5, 22], ['s', 'Xarajatlar, % YaIM', 15, 45, 0.5, 28]], f: v => { const b = v.r - v.s; return { val: sgnp(b) + ' YaIM', ok: b >= -3 && b <= 0 && v.s >= 25, p: (b + 15) / 25, note: v.s < 25 ? 'Xarajatlar 25% dan kam' : 'Balans = daromad − xarajat' }; } },
+  qarz: { goal: 'Qarz hozir YaIMning 29%. Nominal YaIM yiliga 14% oʻsadi. 10 yildan keyin qarz 40% dan oshmasligi uchun yillik taqchillikni tanlang — imkon qadar kattaroq (≥3%) xarajat qilish sharti bilan.', lv: [['d', 'Yillik taqchillik, % YaIM', 0, 10, 0.1, 6]], f: v => { let q = 29; for (let k = 0; k < 10; k++) q = q / 1.14 + v.d; return { val: pct(q) + ' YaIM', ok: q <= 40 && v.d >= 3, p: q / 80, note: 'Qarz(t+1) = Qarz(t) ÷ (1 + nominal oʻsish) + taqchillik' }; } },
+  joriy: { goal: 'Joriy hisobni YaIMning −2…0% oraligʻiga keltiring.', lv: [['X', 'Eksport, % YaIM', 10, 40, 0.5, 22], ['M', 'Import, % YaIM', 15, 50, 0.5, 38], ['R', 'Pul oʻtkazmalari, % YaIM', 0, 15, 0.5, 9]], f: v => { const c = v.X - v.M + v.R; return { val: sgnp(c) + ' YaIM', ok: c >= -2 && c <= 0, p: (c + 15) / 30, note: 'Joriy hisob ≈ eksport − import + oʻtkazmalar' }; } },
+  boj: { goal: 'Mahalliy ishlab chiqarishni kamida +4% oshiring, lekin isteʼmol narxlari 1 f.p. dan koʻp oshmasin.', lv: [['t', 'Import boji, %', 0, 50, 0.5, 5]], f: v => { const o = 0.4 * (v.t - 5), p = 0.06 * (v.t - 5); return { val: `ishlab chiqarish ${sgnp(o)} · narxlar +${fmt(Math.max(0, p), 1)} f.p.`, ok: o >= 4 && p <= 1, p: v.t / 50, note: 'Boshlangʻich boj 5%' }; } },
+  otkazma: { goal: 'Pul oʻtkazmalari 20% kamaydi va oʻsish pasaydi. Davlat xarajatini shunday oshiringki, oʻsish 6–7% da qolsin.', lv: [['G', 'Qoʻshimcha davlat xarajati, % YaIM', 0, 6, 0.1, 0]], f: v => { const g = 7.7 - 0.25 * 20 + 0.9 * v.G; return { val: sgnp(g) + ' oʻsish', ok: g >= 6 && g <= 7, p: g / 12, note: 'Oʻtkazmalar 20% kamayishi oʻsishni ~5 f.p. pasaytiradi; har 1% YaIM xarajat ~0,9 f.p. qaytaradi' }; } },
+  marja: { goal: 'Bir birlik xarajati 9 $. Raqobatchi narxi 12 $. Narxni raqobatchidan oshirmasdan marjani 20–25% ga chiqaring.', lv: [['P', 'Narx, $', 8, 16, 0.05, 10]], f: v => { const m = (v.P - 9) / v.P * 100; return { val: pct(m), ok: m >= 20 && m <= 25 && v.P <= 12, p: (m + 15) / 55, note: 'Marja = (narx − xarajat) ÷ narx' }; } },
+  zararsiz: { goal: 'Narx 25 $, oʻzgaruvchan xarajat 10 $. Doimiy xarajatlarni shunday rejalangki, zararsizlik nuqtasi oyiga 1 000 birlikdan oshmasin — lekin ijara va maosh uchun kamida 12 000 $ qolsin.', lv: [['F', 'Oylik doimiy xarajat, $', 5000, 30000, 100, 20000]], f: v => { const be = v.F / 15; return { val: fmt(be, 0) + ' birlik', ok: be <= 1000 && v.F >= 12000, p: be / 2000, note: 'Zararsizlik = doimiy xarajat ÷ (25 − 10)' }; } },
+  elastik: { goal: 'Talab noelastik (|ε| = 0,6). Narxni oʻzgartirib, daromadni +5…+7% ga oshiring.', lv: [['d', 'Narx oʻzgarishi, %', -30, 50, 1, 0]], f: v => { const dp = v.d / 100, r = ((1 + dp) * (1 - 0.6 * dp) - 1) * 100; return { val: `daromad ${sgnp(r)}`, ok: r >= 5 && r <= 7, p: (r + 20) / 30, note: 'Daromad = narx × miqdor; miqdor narxdan 0,6 baravar kuchsiz oʻzgaradi' }; } }
+};
+/* ---------- Sahifa ---------- */
+function glState(id) { return (ST.gl && ST.gl[id]) || {}; }
+function glSet(id, k) { ST.gl = ST.gl || {}; ST.gl[id] = Object.assign({}, ST.gl[id], { [k]: 1 }); save(); }
+const glStars = id => { const s = glState(id); return (s.s1 ? 1 : 0) + (s.s2 ? 1 : 0) + (s.s3 ? 1 : 0); };
+PAGES.atamalar = {
+  title: a => TBY[a] ? '<span>Atamalar ·</span> ' + esc(TBY[a].n) : 'Atamalar va oʻyinlar',
+  render(v, arg) { if (TBY[arg]) return termView(v, TBY[arg]); glOverview(v); }
+};
+function glOverview(v) {
+  const tot = TERMS.reduce((s, t) => s + glStars(t.id), 0), mx = TERMS.length * 3;
+  const next = TERMS.find(t => glStars(t.id) < 3);
+  v.innerHTML = `
+<div class="pagehead"><div><h1>Atamalar va oʻyinlar</h1><p>18 ta asosiy iqtisodiy koʻrsatkich: nima ekanligi, qanday oʻlchanishi, <b>oshsa</b> va <b>kamaysa</b> nima boʻlishi. Har biri uchun uch bosqichli oʻyin: tushun → hisobla → boshqar.</p></div>
+<div class="row">${next ? `<a class="btn pri" href="#atamalar-${next.id}">${I('play')}${tot ? 'Davom etish' : 'Boshlash'}: ${esc(next.n)}</a>` : ''}</div></div>
+<div class="card glprog"><div class="row between"><b>Umumiy jarayon</b><span class="num">${tot} / ${mx} yulduz</span></div><div class="bar" style="margin-top:10px;height:10px"><i style="width:${tot / mx * 100}%"></i></div><div class="row small mute" style="margin-top:10px;gap:18px"><span><b class="st1">1</b> Tushun — oshsa/kamaysa savollari</span><span><b class="st1">2</b> Hisobla — masalalar</span><span><b class="st1">3</b> Boshqar — nishonga tushirish</span></div></div>
+<input type="search" id="glQ" placeholder="Atamani qidirish… (masalan: inflyatsiya, kurs, marja)" style="margin:16px 0">
+<div id="glList">${Object.entries(TGROUP).map(([g, gn]) => `<h3 class="glh">${gn}</h3><div class="grid g3">${TERMS.filter(t => t.g === g).map(t => { const s = glStars(t.id); return `<a class="term card" href="#atamalar-${t.id}" data-n="${esc((t.n + ' ' + t.sh).toLowerCase())}"><div class="row between"><h3>${esc(t.n)}</h3><span class="stars">${[0, 1, 2].map(i => `<i class="${i < s ? 'on' : ''}"></i>`).join('')}</span></div><p class="mute small">${esc(t.sh)}</p><div class="row small" style="gap:8px;margin-top:auto"><span class="chip g">↑ ${esc((t.upL || 'Oshsa').toLowerCase())}</span><span class="chip r">↓ ${esc((t.dnL || 'Kamaysa').toLowerCase())}</span></div></a>`; }).join('')}</div>`).join('')}</div>`;
+  $('#glQ').oninput = e => { const q = e.target.value.toLowerCase().replace(/[ʻʼ']/g, ''); $$('#glList .term').forEach(c => { c.style.display = !q || c.dataset.n.replace(/[ʻʼ']/g, '').includes(q) ? '' : 'none'; }); $$('#glList .glh').forEach(h => { const g = h.nextElementSibling; h.style.display = [...g.children].some(c => c.style.display !== 'none') ? '' : 'none'; }); };
+}
+let GL_STAGE = null;
+function termView(v, t) {
+  const i = TERMS.indexOf(t), st = glState(t.id), prev = TERMS[i - 1], next = TERMS[i + 1];
+  const stages = [['s1', 'Tushun', 'Oshsa yoki kamaysa nima boʻlishini toping (3 savol, kamida 2 tasi toʻgʻri)'], ['s2', 'Hisobla', 'Formuladan foydalanib 2 ta masalani yeching'], ['s3', 'Boshqar', 'Dastaklarni surib, koʻrsatkichni nishonga tushiring']];
+  const open = k => k === 's1' || (k === 's2' && st.s1) || (k === 's3' && st.s2);
+  if (!GL_STAGE || GL_STAGE.id !== t.id) GL_STAGE = { id: t.id, k: !st.s1 ? 's1' : !st.s2 ? 's2' : 's3' };
+  v.innerHTML = `
+<a class="btn sm ghost" href="#atamalar">← Barcha atamalar</a>
+<div class="termv">
+  <article>
+    <div class="lbl" style="margin-top:14px">${TGROUP[t.g]} · ${i + 1}/${TERMS.length}</div>
+    <h1 style="margin:6px 0 12px">${esc(t.n)}</h1>
+    <p class="lead" style="margin-bottom:16px">${esc(t.def)}</p>
+    <div class="card tcard"><h4>${I('bars')}Qanday oʻlchanadi</h4><p>${t.ms}</p>${t.uz ? `<div class="note g" style="margin-top:8px">${I('flag')} ${esc(t.uz())}</div>` : ''}</div>
+    <div class="grid g2 updn" style="margin-top:14px"><div class="card up"><h4>↑ ${esc(t.upL || 'Oshsa nima boʻladi')}</h4><ul>${t.up.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="card dn"><h4>↓ ${esc(t.dnL || 'Kamaysa nima boʻladi')}</h4><ul>${t.dn.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    <div class="grid g2" style="margin-top:14px"><div class="card tcard"><h4>${I('info')}Meʼyor</h4><p>${esc(t.norm)}</p></div><div class="card tcard"><h4>${I('spark')}Hayotiy misol</h4><p>${esc(t.ex)}</p></div></div>
+    <div class="card tcard" style="margin-top:14px"><h4>Nimalarga taʼsir qiladi</h4><div class="row" style="margin-top:6px">${t.aff.map(a => `<a class="chip b" href="#atamalar-${a}">${esc(TBY[a].n)} →</a>`).join('')}</div></div>
+  </article>
+  <aside class="card stagebox">
+    <h3>Oʻyin: 3 bosqich</h3>
+    <div class="stages">${stages.map(([k, n, d], j) => `<button class="stg ${st[k] ? 'done' : ''} ${GL_STAGE.k === k ? 'on' : ''}" data-k="${k}" ${open(k) ? '' : 'disabled'}><span class="sn">${st[k] ? I('check') : open(k) ? j + 1 : I('lock')}</span><span><b>${j + 1}. ${n}</b><br><span class="small mute">${d}</span></span></button>`).join('')}</div>
+    <div id="stage"></div>
+  </aside>
+</div>
+<div class="row between" style="margin-top:20px">${prev ? `<a class="btn" href="#atamalar-${prev.id}">← ${esc(prev.n)}</a>` : '<span></span>'}${next ? `<a class="btn pri" href="#atamalar-${next.id}">${esc(next.n)} →</a>` : '<a class="btn pri" href="#atamalar">Barcha atamalar</a>'}</div>`;
+  $('.stages').onclick = e => { const b = e.target.closest('.stg'); if (!b || b.disabled) return; GL_STAGE.k = b.dataset.k; $$('.stg').forEach(x => x.classList.toggle('on', x === b)); drawStage(t); };
+  drawStage(t);
+}
+function stageDone(t, k, msg) {
+  const was = glState(t.id)[k]; glSet(t.id, k);
+  toast(msg || 'Bosqich tugatildi!');
+  if (!was) { const ord = ['s1', 's2', 's3'], n = ord[ord.indexOf(k) + 1]; GL_STAGE.k = n || k; setTimeout(() => rerender(), 900); }
+}
+function drawStage(t) {
+  const el = $('#stage'); if (!el) return; const k = GL_STAGE.k;
+  if (k === 's1') {
+    const ans = {}; let chk = false;
+    const draw = () => {
+      el.innerHTML = t.q.map((q, qi) => { const opts = Array.isArray(q[1]) ? q[1] : OSH, c = Array.isArray(q[1]) ? q[2] : q[1], ex = Array.isArray(q[1]) ? q[3] : q[2]; const order = Array.isArray(q[1]) ? QPERM[(qi + t.id.length) % 6].filter(x => x < opts.length) : [0, 1, 2]; return `<div class="qq"><b>${qi + 1}. ${esc(q[0])}</b><div class="qopts ${opts === OSH ? 'row3' : ''}">${order.map(oi => `<button class="qopt ${ans[qi] === oi ? 'sel' : ''} ${chk ? (oi === c ? 'ok' : ans[qi] === oi ? 'no' : '') : ''}" data-q="${qi}" data-o="${oi}" ${chk ? 'disabled' : ''}>${esc(opts[oi])}</button>`).join('')}</div>${chk ? `<p class="small ${ans[qi] === c ? 'pos' : 'neg'}" style="margin:6px 0 0">${ans[qi] === c ? 'Toʻgʻri. ' : 'Notoʻgʻri. '}${esc(ex)}</p>` : ''}</div>`; }).join('') + `<div class="row" style="margin-top:12px">${chk ? `<button class="btn" id="s1r">${I('reset')}Qayta</button>` : `<button class="btn pri" id="s1g">Tekshirish</button>`}<span id="s1m" class="small"></span></div>`;
+      if (chk) { const n = t.q.filter((q, i) => ans[i] === (Array.isArray(q[1]) ? q[2] : q[1])).length; $('#s1m').innerHTML = `<b class="${n >= 2 ? 'pos' : 'neg'}">${n}/3 ${n >= 2 ? '— 2-bosqich ochildi!' : '— yana urinib koʻring'}</b>`; $('#s1r').onclick = () => { chk = false; for (const x in ans) delete ans[x]; draw(); }; if (n >= 2) stageDone(t, 's1', '1-bosqich tugatildi — “Hisobla” ochildi'); }
+      else $('#s1g').onclick = () => { if (Object.keys(ans).length < 3) { toast('Barcha savollarga javob bering'); return; } chk = true; draw(); };
+    };
+    el.onclick = e => { const b = e.target.closest('.qopt'); if (!b || chk) return; ans[+b.dataset.q] = +b.dataset.o; draw(); };
+    draw(); return;
+  }
+  el.onclick = null;
+  if (k === 's2') {
+    let tasks = [CALC[t.id](), CALC[t.id]()], res = [null, null];
+    const draw = () => {
+      el.innerHTML = `<div class="note small" style="margin-bottom:10px">${t.ms}</div>` + tasks.map((x, i) => `<div class="qq"><b>${i + 1}. ${esc(x.q)}</b><div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" inputmode="decimal" id="c${i}" placeholder="Javob" style="max-width:160px" ${res[i] === true ? 'disabled' : ''}><span class="mute">${esc(x.u)}</span><button class="btn sm" data-c="${i}" ${res[i] === true ? 'disabled' : ''}>Tekshirish</button></div>${res[i] !== null ? `<p class="small ${res[i] ? 'pos' : 'neg'}" style="margin:6px 0 0">${res[i] ? 'Toʻgʻri! ' : 'Hali emas. '}${res[i] ? esc(x.e) : 'Formulaga qarang va qayta urinib koʻring.'}</p>` : ''}</div>`).join('') + `<div class="row" style="margin-top:10px"><button class="btn ghost sm" id="c2n">${I('reset')}Yangi masalalar</button><button class="btn ghost sm" id="c2s">Yechimni koʻrsatish</button></div>`;
+      $$('[data-c]', el).forEach(b => b.onclick = () => {
+        const i = +b.dataset.c, raw = $('#c' + i).value.replace(/\s/g, '').replace(',', '.').replace('−', '-'), x = +raw;
+        if (raw === '' || !isFinite(x)) { toast('Son kiriting'); return; }
+        const a = tasks[i].a, tol = Math.max(Math.abs(a) * (tasks[i].tol || 0.02), 0.15);
+        res[i] = Math.abs(x - a) <= tol; draw();
+        if (res.every(r => r === true)) stageDone(t, 's2', '2-bosqich tugatildi — “Boshqar” ochildi');
+      });
+      $('#c2n').onclick = () => { tasks = [CALC[t.id](), CALC[t.id]()]; res = [null, null]; draw(); };
+      $('#c2s').onclick = () => modal({ title: 'Yechim', body: tasks.map((x, i) => `<p><b>${i + 1}.</b> ${esc(x.e)}</p>`).join('') + '<p class="mute small">Endi “Yangi masalalar”ni bosib, oʻzingiz yeching.</p>' });
+    };
+    draw(); return;
+  }
+  const G = PLAY[t.id], vals = {}; G.lv.forEach(l => (vals[l[0]] = l[5]));
+  el.innerHTML = `<div class="note g small" style="margin-bottom:6px"><b>Vazifa:</b> ${esc(G.goal)}</div>${G.lv.map(l => slider('pl_' + l[0], l[1], l[5], l[2], l[3], l[4], x => fmt(x, l[4] < 1 ? (l[4] < 0.1 ? 2 : 1) : 0))).join('')}<div class="gauge"><div class="gbar"><i id="plBar"></i></div><div class="row between"><b id="plVal" class="disp" style="font-size:22px"></b><span id="plOk" class="chip"></span></div><p class="small mute" id="plNote" style="margin:6px 0 0"></p></div><button class="btn pri" id="plGo" style="margin-top:10px">${I('check')}Natijani tasdiqlash</button>`;
+  const upd = () => { const r = G.f(vals); $('#plVal').textContent = r.val; $('#plBar').style.width = clamp(r.p * 100, 2, 100) + '%'; $('#plBar').style.background = r.ok ? 'var(--green)' : 'var(--amber)'; $('#plOk').textContent = r.ok ? 'Nishonda!' : 'Hali nishonda emas'; $('#plOk').className = 'chip ' + (r.ok ? 'g' : 'a'); $('#plNote').textContent = r.note || ''; return r; };
+  G.lv.forEach(l => { const inp = $('#pl_' + l[0]); inp.oninput = () => { vals[l[0]] = +inp.value; $('#pl_' + l[0] + 'V').textContent = fmt(+inp.value, l[4] < 1 ? (l[4] < 0.1 ? 2 : 1) : 0); upd(); }; });
+  upd();
+  $('#plGo').onclick = () => { const r = upd(); if (r.ok) stageDone(t, 's3', '3-bosqich tugatildi — atama toʻliq oʻzlashtirildi! ★★★'); else toast('Hali nishonga tushmadi — dastaklarni yana suring'); };
+}
+/* Platforma boʻylab “?” izoh oynasi */
+function termModal(id) {
+  const t = TBY[id]; if (!t) return;
+  modal({ title: t.n, wide: true, body: `<p>${esc(t.def)}</p><div class="note small">${t.ms}</div>${t.uz ? `<p class="small pos" style="margin-top:8px">${esc(t.uz())}</p>` : ''}<div class="grid g2 updn" style="margin-top:12px"><div class="card up"><h4>↑ ${esc(t.upL || 'Oshsa')}</h4><ul>${t.up.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="card dn"><h4>↓ ${esc(t.dnL || 'Kamaysa')}</h4><ul>${t.dn.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`, actions: [{ label: 'Yopish', v: null }, { label: 'Toʻliq sahifa va oʻyin →', kind: 'pri', v: 'go' }] }).then(r => { if (r === 'go') go('atamalar-' + id); });
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-term]'); if (!b) return; e.preventDefault(); e.stopPropagation(); termModal(b.dataset.term); }, true);
+
+/* ========== ROʻYXATDAN OʻTISH va KIRISH ========== */
+/* Firebase ulanganda shu yerga loyiha sozlamalari qoʻyiladi (apiKey — ochiq identifikator, maxfiy emas). */
+const FIREBASE_CONFIG = null;
+const FB_V = '10.14.1';
+const IN_CLAUDE = !!window.claude || /(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
+let FB = null, USER = null, FB_READY = false, fbTimer = 0, fbBusy = false;
+const AUTH_ON = () => !!FIREBASE_CONFIG && !IN_CLAUDE;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function userFromLocal() { return ST.prof && ST.prof.ism ? Object.assign({ prov: 'local' }, ST.prof) : null; }
+async function authInit() {
+  USER = userFromLocal(); drawUserBox();
+  if (!AUTH_ON()) return;
+  try {
+    const base = `https://cdn.jsdelivr.net/npm/firebase@${FB_V}/`;
+    await loadScript(base + 'firebase-app-compat.js');
+    await Promise.all([loadScript(base + 'firebase-auth-compat.js'), loadScript(base + 'firebase-firestore-compat.js')]);
+    const app = firebase.initializeApp(FIREBASE_CONFIG);
+    FB = { auth: firebase.auth(), db: firebase.firestore() };
+    FB.auth.languageCode = 'uz';
+    if (FB.auth.isSignInWithEmailLink(location.href)) {
+      let p = null; try { p = JSON.parse(localStorage.getItem('il:pending') || 'null'); } catch (e) { }
+      let email = p && p.email;
+      if (!email) email = await askEmail();
+      if (email) {
+        try { await FB.auth.signInWithEmailLink(email, location.href); if (p) await saveProfile(p); toast('Xush kelibsiz! Hisobingizga kirdingiz'); }
+        catch (e) { toast('Havola eskirgan yoki notoʻgʻri. Qaytadan soʻrang.', 'err'); }
+        try { localStorage.removeItem('il:pending'); } catch (e) { }
+      }
+      history.replaceState(null, '', location.pathname + '#kirish');
+    }
+    FB.auth.onAuthStateChanged(async u => {
+      if (u) {
+        let prof = {};
+        try { const d = await FB.db.collection('users').doc(u.uid).get(); if (d.exists) { const x = d.data(); prof = x; if (x.s && x.t > ST.t) { ST = mergeSt(JSON.parse(x.s)); try { localStorage.setItem(SKEY, JSON.stringify(ST)); } catch (e) { } } } } catch (e) { }
+        const dn = (u.displayName || '').split(' ');
+        USER = { uid: u.uid, ism: prof.ism || dn[0] || '', fam: prof.fam || dn.slice(1).join(' '), email: u.email || prof.email || '', prov: (u.providerData[0] || {}).providerId === 'google.com' ? 'google' : 'email', photo: u.photoURL || '' };
+        FB_READY = true; fbPush(true);
+      } else { FB_READY = false; USER = userFromLocal(); }
+      drawUserBox(); if (CURID === 'kirish' || CURID === 'bosh') rerender();
+    });
+  } catch (e) { console.warn('Firebase yuklanmadi', e); FB = null; }
+}
+function askEmail() { return modal({ title: 'Pochtangizni tasdiqlang', body: '<p>Kirish havolasi boshqa qurilmada ochildi. Havola yuborilgan pochta manzilini kiriting.</p><input type="text" id="ae" inputmode="email" placeholder="ism@pochta.uz">', actions: [{ label: 'Bekor qilish', v: null }, { label: 'Kirish', kind: 'pri', v: d => { const e = $('#ae', d).value.trim(); return EMAIL_RE.test(e) ? e : false; } }] }); }
+async function saveProfile(p) { const u = FB.auth.currentUser; if (!u) return; try { await u.updateProfile({ displayName: (p.ism + ' ' + p.fam).trim() }); } catch (e) { } try { await FB.db.collection('users').doc(u.uid).set({ ism: p.ism, fam: p.fam, email: u.email || p.email }, { merge: true }); } catch (e) { } }
+function fbPush(now) {
+  if (!FB || !FB_READY || !USER || !USER.uid) return;
+  clearTimeout(fbTimer);
+  fbTimer = setTimeout(async () => {
+    if (fbBusy) return fbPush(); fbBusy = true;
+    try { await FB.db.collection('users').doc(USER.uid).set({ ism: USER.ism, fam: USER.fam, email: USER.email, s: JSON.stringify(ST), t: ST.t || Date.now() }, { merge: true }); } catch (e) { }
+    fbBusy = false;
+  }, now ? 50 : 1500);
+}
+SAVE_HOOKS.push(() => fbPush());
+const initials = u => ((u.ism || '?')[0] + ((u.fam || '')[0] || '')).toUpperCase();
+function drawUserBox() {
+  const el = $('#userBox'); if (!el) return;
+  el.innerHTML = USER ? `<a href="#kirish" class="ubox"><span class="av">${esc(initials(USER))}</span><span class="un"><b>${esc((USER.ism + ' ' + USER.fam).trim())}</b><span>${esc(USER.email || 'Shu qurilmadagi profil')}</span></span></a>` : `<a href="#kirish" class="btn pri sm" style="width:100%">${I('lock')}Kirish / Roʻyxatdan oʻtish</a>`;
+}
+async function signOut() {
+  if (FB && FB.auth.currentUser) { await FB.auth.signOut(); }
+  else { ST.prof = null; save(); USER = null; }
+  drawUserBox(); toast('Hisobdan chiqdingiz'); rerender();
+}
+PAGES.kirish = {
+  title: () => USER ? 'Profil' : 'Kirish va roʻyxatdan oʻtish',
+  render(v) { if (USER) return profView(v); authView(v); }
+};
+let AUTH_TAB = 'reg';
+function authView(v) {
+  const on = AUTH_ON();
+  v.innerHTML = `
+<div class="authwrap">
+  <section class="authside"><span class="chip g">Bepul</span><h1 style="margin:14px 0 10px">Natijalaringiz yoʻqolmasin</h1><p class="lead">Roʻyxatdan oʻting — atamalar oʻyinidagi yulduzlar, inqiroz reytingi, darslar va loyihalaringiz ${on ? 'istalgan qurilmada' : 'saqlanadi'}.</p>
+  <ul class="ticks">${['Atamalar va oʻyinlardagi jarayon', 'Inqiroz reytingi va rekordlar', 'Akademiya va sertifikat ismingiz bilan', 'Saqlangan loyihalar va mamlakatlar'].map(x => `<li>${I('check')}${x}</li>`).join('')}</ul></section>
+  <section class="card authcard">
+    ${tabs('auTabs', [['reg', 'Roʻyxatdan oʻtish'], ['in', 'Kirish']], AUTH_TAB)}
+    <button class="btn gbtn" id="auG" ${on ? '' : 'disabled'}><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google orqali ${AUTH_TAB === 'reg' ? 'roʻyxatdan oʻtish' : 'kirish'}</button>
+    ${on ? '' : `<p class="small mute" style="margin:6px 0 0">${IN_CLAUDE ? 'Claude ichida Google orqali kirish mavjud emas — u platformaning saytida ishlaydi. Bu yerda profil shu qurilmada saqlanadi.' : 'Google va pochta havolasi orqali kirish tez orada ishga tushadi. Hozircha profil shu qurilmada saqlanadi.'}</p>`}
+    <div class="or"><span>yoki pochta orqali</span></div>
+    <form id="auF" novalidate>
+      ${AUTH_TAB === 'reg' ? `<div class="grid g2"><div class="field"><label for="auI">Ism</label><input type="text" id="auI" autocomplete="given-name" maxlength="40" required></div><div class="field"><label for="auL">Familiya</label><input type="text" id="auL" autocomplete="family-name" maxlength="40" required></div></div>` : ''}
+      <div class="field" style="margin-top:10px"><label for="auE">Elektron pochta</label><input type="text" id="auE" inputmode="email" autocomplete="email" placeholder="ism@pochta.uz" maxlength="80"></div>
+      <button class="btn pri" type="submit" style="width:100%;margin-top:14px">${on ? (AUTH_TAB === 'reg' ? 'Roʻyxatdan oʻtish — pochtaga havola yuborish' : 'Pochtaga kirish havolasini yuborish') : (AUTH_TAB === 'reg' ? 'Roʻyxatdan oʻtish' : 'Kirish')}</button>
+      <p class="small mute" style="margin:10px 0 0">${on ? 'Parol kerak emas: pochtangizga bir martalik kirish havolasi keladi, uni bosganingizda hisobingizga kirasiz.' : 'Parol kerak emas. Maʼlumotlaringiz faqat shu brauzerda saqlanadi.'}</p>
+      <p class="small" id="auM" style="margin:8px 0 0"></p>
+    </form>
+  </section>
+</div>`;
+  $('#auTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; AUTH_TAB = b.dataset.v; authView(v); };
+  $('#auG').onclick = async () => {
+    if (!FB) return;
+    try { await FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); toast('Google orqali kirdingiz'); }
+    catch (e) { if (e && e.code !== 'auth/popup-closed-by-user') $('#auM').innerHTML = `<span class="neg">Google orqali kirib boʻlmadi (${esc(e.code || 'xato')}).</span>`; }
+  };
+  $('#auF').onsubmit = async e => {
+    e.preventDefault();
+    const em = $('#auE').value.trim(), ism = AUTH_TAB === 'reg' ? $('#auI').value.trim() : '', fam = AUTH_TAB === 'reg' ? $('#auL').value.trim() : '';
+    const msg = $('#auM');
+    if (AUTH_TAB === 'reg' && (ism.length < 2 || fam.length < 2)) { msg.innerHTML = '<span class="neg">Ism va familiyani kiriting.</span>'; return; }
+    if (!EMAIL_RE.test(em)) { msg.innerHTML = '<span class="neg">Pochta manzilini toʻgʻri kiriting.</span>'; return; }
+    if (!on) {
+      if (AUTH_TAB === 'in' && !(ST.prof && ST.prof.email && ST.prof.email.toLowerCase() === em.toLowerCase())) { msg.innerHTML = '<span class="neg">Bu qurilmada bunday profil topilmadi — “Roʻyxatdan oʻtish”ni tanlang.</span>'; return; }
+      if (AUTH_TAB === 'reg') { ST.prof = { ism, fam, email: em, t: Date.now() }; if (!ST.set.name) ST.set.name = ism + ' ' + fam; save(); }
+      USER = userFromLocal(); drawUserBox(); toast(AUTH_TAB === 'reg' ? `Xush kelibsiz, ${ism}!` : 'Kirdingiz'); rerender(); return;
+    }
+    try {
+      localStorage.setItem('il:pending', JSON.stringify({ ism, fam, email: em }));
+      await FB.auth.sendSignInLinkToEmail(em, { url: location.origin + location.pathname + '#kirish', handleCodeInApp: true });
+      msg.innerHTML = `<span class="pos">Havola <b>${esc(em)}</b> manziliga yuborildi. Pochtangizni oching (Spam papkasini ham tekshiring) va havolani bosing.</span>`;
+    } catch (err) { msg.innerHTML = `<span class="neg">Havola yuborilmadi (${esc(err.code || 'xato')}). Qayta urinib koʻring.</span>`; }
+  };
+}
+function profView(v) {
+  const u = USER, stars = TERMS.reduce((s, t) => s + glStars(t.id), 0), acd = LESSONS.filter(l => ST.ac.done[l.id]).length;
+  v.innerHTML = `
+<div class="pagehead"><div class="row"><span class="av lg">${esc(initials(u))}</span><div><h1 style="font-size:34px">${esc((u.ism + ' ' + u.fam).trim())}</h1><p style="margin:4px 0 0">${esc(u.email || '')} · ${u.prov === 'google' ? 'Google hisobi' : u.prov === 'email' ? 'Pochta orqali' : 'Shu qurilmadagi profil'}</p></div></div><button class="btn" id="pfOut">Hisobdan chiqish</button></div>
+<div class="grid g4 keep">${[['Atamalar yulduzlari', stars + ' / ' + TERMS.length * 3, '#atamalar'], ['Inqiroz darajasi', crRank(ST.cr.pts).n, '#inqiroz'], ['Akademiya', acd + ' / ' + LESSONS.length, '#akademiya'], ['Loyihalar', ST.pr.length, '#loyihalar']].map(x => `<a class="card stat" href="${x[2]}" style="text-decoration:none;color:inherit"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></a>`).join('')}</div>
+<div class="grid g2" style="margin-top:16px">
+  <section class="card"><h3>Profilni tahrirlash</h3><div class="grid g2" style="margin-top:10px"><div class="field"><label for="pfI">Ism</label><input type="text" id="pfI" value="${esc(u.ism)}" maxlength="40"></div><div class="field"><label for="pfL">Familiya</label><input type="text" id="pfL" value="${esc(u.fam)}" maxlength="40"></div></div><button class="btn pri" id="pfSave" style="margin-top:12px">${I('save')}Saqlash</button></section>
+  <section class="card"><h3>Saqlash</h3><p class="mute">${u.uid ? 'Natijalaringiz hisobingizga bogʻlangan va istalgan qurilmada kirganingizda tiklanadi.' : 'Natijalaringiz shu brauzerda saqlanadi. Boshqa qurilmaga oʻtkazish uchun Loyihalar boʻlimidan eksport qiling.'}</p></section>
+</div>`;
+  $('#pfOut').onclick = signOut;
+  $('#pfSave').onclick = async () => {
+    const ism = $('#pfI').value.trim(), fam = $('#pfL').value.trim(); if (ism.length < 2) { toast('Ismni kiriting'); return; }
+    if (u.uid && FB) { USER.ism = ism; USER.fam = fam; await saveProfile({ ism, fam, email: u.email }); }
+    else { ST.prof = Object.assign({}, ST.prof, { ism, fam }); USER = userFromLocal(); }
+    ST.set.name = (ism + ' ' + fam).trim(); save(); drawUserBox(); toast('Saqlandi'); rerender();
+  };
+}
+
 /* ========== BOSH SAHIFA ========== */
 PAGES.bosh = {
   title: 'Bosh sahifa',
@@ -2045,7 +2520,7 @@ PAGES.bosh = {
     <span class="chip g">Bepul · Oʻzbek tilida · XVF maʼlumotlari</span>
     <h1>Iqtisodiyotni boshqara olasizmi?</h1>
     <p class="lead">Mamlakatni tanlang, inqirozga duch keling va uni stavka, soliq va xarajatlar bilan tuzating — bozorlar, saylovchilar va qarz sizga yetib olmasdan oldin. Bu oson emas.</p>
-    <div class="row"><a class="btn pri" href="#inqiroz">${I('alert')}Inqirozni boshlash</a><a class="btn" href="#simulyator">${I('gauge')}Simulyatorni ochish</a></div>
+    <div class="row"><a class="btn pri" href="#atamalar">${I('book')}Atamalardan boshlash</a><a class="btn" href="#inqiroz">${I('alert')}Inqiroz</a><a class="btn" href="#simulyator">${I('gauge')}Simulyatorni ochish</a></div>
     <div class="hstats">${[['74', 'mamlakat, XVF maʼlumotlari'], ['10', 'tarixiy inqiroz ssenariysi'], ['12', 'biznes sohasi'], ['10', 'interaktiv dars']].map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
   </div>
   <div class="hero-r card" id="hCb"></div>
@@ -2058,7 +2533,7 @@ PAGES.bosh = {
     ['biznes', 'case', 'Biznes markazi', 'Mikroiqtisodiy laboratoriya, AI moliyaviy modelchi va real vaqtdagi biznes inqirozi.', 'b'],
     ['akademiya', 'cap', 'Akademiya', 'Qisqa darslar, interaktiv vidjetlar, testlar va kurs yakunida sertifikat.', 'a'],
     ['tadqiqot', 'globe', 'Tadqiqotchi', '74 mamlakatning real koʻrsatkichlari: xarita, tarixiy grafiklar va solishtirish.', 'b'],
-    ['yaratish', 'flag', 'Mamlakat yaratish', 'Oʻz mamlakatingizni yarating va uni simulyatorda boshqarib koʻring.', 'g']].map(m => `<a class="mod card" href="#${m[0]}"><span class="pico ${m[4]}">${I(m[1])}</span><h3>${m[2]}</h3><p class="mute">${m[3]}</p><span class="more">Ochish ${I('arrow')}</span></a>`).join('')}</div>
+    ['atamalar', 'book', 'Atamalar va oʻyinlar', '18 ta koʻrsatkich: oshsa va kamaysa nima boʻladi. Har biri uchun 3 bosqichli oʻyin.', 'g']].map(m => `<a class="mod card" href="#${m[0]}"><span class="pico ${m[4]}">${I(m[1])}</span><h3>${m[2]}</h3><p class="mute">${m[3]}</p><span class="more">Ochish ${I('arrow')}</span></a>`).join('')}</div>
 </section>
 <section class="sect uzs">
   <div class="uzs-h"><div><span class="lbl">${flag(uz)} Oʻzbekiston raqamlarda</span><h2 style="margin-top:6px">Oʻzbekiston 2025-yilda ${sgnp(cv(uz, 'g'))} oʻsdi — Kavkaz va Markaziy Osiyoda ${rankUz}-oʻrin, inflyatsiya esa ${pct(cv(uz, 'inf', 0))} dan ${pct(cv(uz, 'inf'))} ga pasaydi</h2></div></div>
@@ -2070,7 +2545,7 @@ PAGES.bosh = {
   <div class="grid g4 steps">${[['Vazifani tanlang', 'Inqiroz ssenariysi, erkin simulyatsiya yoki biznes laboratoriyasi.'], ['Qaror qabul qiling', 'Stavka, soliq, xarajat, boj va islohotlarni belgilang.'], ['Natijani koʻring', 'Oʻsish, inflyatsiya, ishsizlik va qarz qanday javob berishini kuzating.'], ['Oʻrganing', 'Sabab-oqibat bogʻliqligini tushuning va natijangizni yaxshilang.']].map((s, i) => `<div class="card"><div class="stepn">${i + 1}</div><h3>${s[0]}</h3><p class="mute small" style="margin:6px 0 0">${s[1]}</p></div>`).join('')}</div>
 </section>
 <section class="sect grid g2">
-  <div class="card me"><h3>Sizning natijalaringiz</h3><div class="grid g3 keep" style="margin-top:12px">${[['Inqiroz darajasi', crr.n, '#inqiroz'], ['Inqiroz balli', fmt(ST.cr.pts, 0), '#inqiroz'], ['Akademiya', acd + ' / ' + LESSONS.length, '#akademiya']].map(x => `<a href="${x[2]}"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></a>`).join('')}</div><p class="small mute" style="margin:12px 0 0">Natijalar shu brauzerda${CLOUD ? ' va Claude hisobingizda' : ''} saqlanadi.</p></div>
+  <div class="card me"><h3>Sizning natijalaringiz</h3><div class="grid g3 keep" style="margin-top:12px">${[['Inqiroz darajasi', crr.n, '#inqiroz'], ['Inqiroz balli', fmt(ST.cr.pts, 0), '#inqiroz'], ['Akademiya', acd + ' / ' + LESSONS.length, '#akademiya']].map(x => `<a href="${x[2]}"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></a>`).join('')}</div>${USER ? `<p class="small mute" style="margin:12px 0 0">Salom, ${esc(USER.ism)}! Natijalaringiz profilingizda saqlanmoqda.</p>` : `<div class="row" style="margin-top:12px"><a class="btn pri sm" href="#kirish">Roʻyxatdan oʻtish</a><span class="small mute">natijalaringiz saqlansin</span></div>`}</div>
   <div class="card" id="hDq"></div>
 </section>
 <section class="sect">
@@ -2211,12 +2686,13 @@ function boot(data) {
     if (data && data.sim && data.sim.iso && data.sim.hist) { const c = getCountry(data.sim.iso), B = simBase(c); SIMS = { iso: c.iso, B, P: data.sim.P, S: data.sim.hist[data.sim.hist.length - 1], hist: data.sim.hist, log: data.sim.log || [] }; }
   } catch (e) { }
   buildNav();
-  PAL_EXTRA = LESSONS.map(l => ({ t: l.n, ty: 'Dars', h: 'akademiya-' + l.id })).concat(CR_SCEN.map(s => ({ t: `${s.y}: ${s.t}`, ty: 'Inqiroz', run: () => { go('inqiroz'); setTimeout(() => crBrief(s), 50); } })), INDUSTRIES.map(x => ({ t: x.n, ty: 'Biznes sohasi', run: () => { labNew(x.id); go('biznes-lab'); } })));
+  PAL_EXTRA = TERMS.map(t => ({ t: t.n, ty: 'Atama', h: 'atamalar-' + t.id })).concat(LESSONS.map(l => ({ t: l.n, ty: 'Dars', h: 'akademiya-' + l.id })).concat(CR_SCEN.map(s => ({ t: `${s.y}: ${s.t}`, ty: 'Inqiroz', run: () => { go('inqiroz'); setTimeout(() => crBrief(s), 50); } })), INDUSTRIES.map(x => ({ t: x.n, ty: 'Biznes sohasi', run: () => { labNew(x.id); go('biznes-lab'); } }))));
   window.addEventListener('hashchange', () => route());
   const reTheme = () => { TH = null; if (CURID && !$('#dlg').innerHTML) rerender(); else TH = null; };
   new MutationObserver(reTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reTheme); } catch (e) { }
   route();
+  authInit();
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ lab: LAB, bai: BAI, sim: SIMS ? { iso: SIMS.iso, P: SIMS.P, hist: SIMS.hist, log: SIMS.log } : null }));
   cloudInit();
 }
