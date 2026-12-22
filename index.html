@@ -2379,10 +2379,10 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-term
 
 /* ========== ROʻYXATDAN OʻTISH va KIRISH ========== */
 /* Firebase ulanganda shu yerga loyiha sozlamalari qoʻyiladi (apiKey — ochiq identifikator, maxfiy emas). */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = { apiKey: 'AIzaSyDrAs8SjVmJ5INvG6MqMa5F-JXdIgmnHPw', authDomain: 'iqtisodlab.firebaseapp.com', projectId: 'iqtisodlab', storageBucket: 'iqtisodlab.firebasestorage.app', messagingSenderId: '963052983612', appId: '1:963052983612:web:1b5ca0c8219a16f0707a39' };
 const FB_V = '10.14.1';
 /* Admin panelga kira oladigan pochta manzillari (kichik harflarda) */
-const ADMIN_EMAILS = [];
+const ADMIN_EMAILS = ['shuxratxujaniyozov@gmail.com', 'shuxratxujaniyozov@mamunedu.uz'];
 const UNIVS = ['Toshkent davlat iqtisodiyot universiteti', 'Oʻzbekiston Milliy universiteti', 'Jahon iqtisodiyoti va diplomatiya universiteti', 'Toshkent davlat texnika universiteti', 'Samarqand davlat universiteti', 'Buxoro davlat universiteti', 'Fargʻona davlat universiteti', 'Andijon davlat universiteti', 'Namangan davlat universiteti', 'Qarshi davlat universiteti', 'Urganch davlat universiteti', 'Nukus davlat universiteti'];
 const isAdmin = () => !!(USER && USER.uid && USER.email && ADMIN_EMAILS.includes(USER.email.toLowerCase()));
 const EDU = u => [u.univ, u.fak, u.guruh].filter(Boolean).join(' · ');
@@ -2406,7 +2406,7 @@ async function authInit() {
       let email = p && p.email;
       if (!email) email = await askEmail();
       if (email) {
-        try { await FB.auth.signInWithEmailLink(email, location.href); if (p) await saveProfile(p); toast('Xush kelibsiz! Hisobingizga kirdingiz'); }
+        try { await FB.auth.signInWithEmailLink(email, location.href); if (p && p.ism) await saveProfile(p); toast('Xush kelibsiz! Hisobingizga kirdingiz'); }
         catch (e) { toast('Havola eskirgan yoki notoʻgʻri. Qaytadan soʻrang.', 'err'); }
         try { localStorage.removeItem('il:pending'); } catch (e) { }
       }
@@ -2416,8 +2416,8 @@ async function authInit() {
       if (u) {
         let prof = {};
         try { const d = await FB.db.collection('users').doc(u.uid).get(); if (d.exists) { const x = d.data(); prof = x; if (x.s && x.t > ST.t) { ST = mergeSt(JSON.parse(x.s)); try { localStorage.setItem(SKEY, JSON.stringify(ST)); } catch (e) { } } } } catch (e) { }
-        const dn = (u.displayName || '').split(' ');
-        USER = { uid: u.uid, ism: prof.ism || dn[0] || '', fam: prof.fam || dn.slice(1).join(' '), univ: prof.univ || '', fak: prof.fak || '', guruh: prof.guruh || '', email: u.email || prof.email || '', prov: (u.providerData[0] || {}).providerId === 'google.com' ? 'google' : 'email', photo: u.photoURL || '' };
+        const dn = (u.displayName || '').split(' '), lp = ST.prof || {};
+        USER = { uid: u.uid, ism: prof.ism || lp.ism || dn[0] || '', fam: prof.fam || lp.fam || dn.slice(1).join(' '), univ: prof.univ || lp.univ || '', fak: prof.fak || lp.fak || '', guruh: prof.guruh || lp.guruh || '', email: u.email || prof.email || '', prov: (u.providerData[0] || {}).providerId === 'google.com' ? 'google' : 'email', photo: u.photoURL || '' };
         FB_READY = true; fbPush(true);
         if (!USER.univ || !USER.guruh) setTimeout(() => { if (CURID !== 'kirish') { toast('Profilingizga universitet, fakultet va guruhni kiriting'); go('kirish'); } }, 600);
       } else { FB_READY = false; USER = userFromLocal(); }
@@ -2450,14 +2450,14 @@ async function signOut() {
 }
 PAGES.kirish = {
   title: () => USER ? 'Profil' : 'Kirish va roʻyxatdan oʻtish',
-  render(v) { if (USER) return profView(v); authView(v); }
+  render(v) { if (USER && (USER.uid || !AUTH_ON())) return profView(v); authView(v); }
 };
 let AUTH_TAB = 'reg';
 function authView(v) {
   const on = AUTH_ON();
   v.innerHTML = `
 <div class="authwrap">
-  <section class="authside"><span class="chip g">Bepul</span><h1 style="margin:14px 0 10px">Natijalaringiz yoʻqolmasin</h1><p class="lead">Roʻyxatdan oʻting — atamalar oʻyinidagi yulduzlar, inqiroz reytingi, darslar va loyihalaringiz ${on ? 'istalgan qurilmada' : 'saqlanadi'}.</p>
+  <section class="authside"><span class="chip g">Bepul</span><h1 style="margin:14px 0 10px">${on && ST.prof ? 'Profilingizni hisobga ulang' : 'Natijalaringiz yoʻqolmasin'}</h1><p class="lead">Roʻyxatdan oʻting — atamalar oʻyinidagi yulduzlar, inqiroz reytingi, darslar va loyihalaringiz ${on ? 'istalgan qurilmada' : 'saqlanadi'}.</p>
   <ul class="ticks">${['Atamalar va oʻyinlardagi jarayon', 'Inqiroz reytingi va rekordlar', 'Akademiya va sertifikat ismingiz bilan', 'Saqlangan loyihalar va mamlakatlar'].map(x => `<li>${I('check')}${x}</li>`).join('')}</ul></section>
   <section class="card authcard">
     ${tabs('auTabs', [['reg', 'Roʻyxatdan oʻtish'], ['in', 'Kirish']], AUTH_TAB)}
@@ -2475,6 +2475,7 @@ function authView(v) {
   </section>
 </div>`;
   $('#auTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; AUTH_TAB = b.dataset.v; authView(v); };
+  const lp = ST.prof; if (lp && AUTH_TAB === 'reg') [['auI', lp.ism], ['auL', lp.fam], ['auU', lp.univ], ['auK', lp.fak], ['auG2', lp.guruh], ['auE', lp.email]].forEach(([id, val]) => { const el = $('#' + id); if (el && val) el.value = val; });
   $('#auG').onclick = async () => {
     if (!FB) return;
     try { await FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); toast('Google orqali kirdingiz'); }
